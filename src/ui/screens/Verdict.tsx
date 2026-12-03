@@ -5,7 +5,53 @@ import { t } from '../../i18n';
 import { Avatar } from '../components/Avatar';
 import { Button, TopBar } from '../components/common';
 
-export function VerdictScreen({ game, onSubmit, onMenu }: { game: GameState; onSubmit: (note: number, penalties: Record<string, number>) => void; onMenu: () => void }) {
+export function VerdictScreen({
+  game,
+  onSubmit,
+  onFinal,
+  onMenu,
+}: {
+  game: GameState;
+  onSubmit: (note: number, penalties: Record<string, number>) => void;
+  onFinal: (winnerId: string) => void;
+  onMenu: () => void;
+}) {
+  const r = game.round!;
+  if (r.kind === 'ultimate') return <UltimateVerdict game={game} onFinal={onFinal} onMenu={onMenu} />;
+  return <NormalVerdict game={game} onSubmit={onSubmit} onMenu={onMenu} />;
+}
+
+function UltimateVerdict({ game, onFinal, onMenu }: { game: GameState; onFinal: (winnerId: string) => void; onMenu: () => void }) {
+  const r = game.round!;
+  const arbiter = playerById(game, r.arbiterId);
+  const [pick, setPick] = useState<string | null>(null);
+  const finalists = [playerById(game, r.activeId), playerById(game, r.opponentId)];
+  return (
+    <main className="screen">
+      <TopBar title={`🏆 ${t.duel.ultimateTitle}`} onMenu={onMenu} />
+      <div className="scroll stack">
+        <h2 className="center">{t.verdict.ultimateQuestion}</h2>
+        <p className="muted small center">{t.verdict.ultimateHint(arbiter.name)}</p>
+        <div className="final-pick" role="radiogroup" aria-label={t.verdict.ultimateQuestion}>
+          {finalists.map((p) => (
+            <button key={p.id} role="radio" aria-checked={pick === p.id} className={`note-card ${pick === p.id ? 'on' : ''}`} onClick={() => setPick(p.id)}>
+              <Avatar id={p.avatar} size={72} />
+              <strong>{p.name}</strong>
+              <span className="note-crit">{t.positions[p.id === r.activeId ? r.activePosition : r.activePosition === 'POUR' ? 'CONTRE' : 'POUR']}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+      <div className="footer-actions">
+        <Button disabled={!pick} onClick={() => pick && onFinal(pick)}>
+          {pick ? t.verdict.ultimateConfirm(playerById(game, pick).name) : t.verdict.ultimateQuestion}
+        </Button>
+      </div>
+    </main>
+  );
+}
+
+function NormalVerdict({ game, onSubmit, onMenu }: { game: GameState; onSubmit: (note: number, penalties: Record<string, number>) => void; onMenu: () => void }) {
   const r = game.round!;
   const active = playerById(game, r.activeId);
   const arbiter = playerById(game, r.arbiterId);

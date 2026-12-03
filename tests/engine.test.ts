@@ -7,6 +7,7 @@ import {
   checkHelp,
   computeGain,
   createGame,
+  finalStandings,
   ranking,
   reduce,
   validateSetup,
@@ -22,6 +23,7 @@ function setup(n: number, extra: Partial<GameSetup> = {}): GameSetup {
   return {
     players: Array.from({ length: n }, (_, i) => ({ name: `J${i + 1}`, avatar: AVATARS[i] })),
     firstPlayerIndex: 0,
+    winScore: 15,
     debateSec: 120,
     enabledThemes: ALL_THEMES,
     ...extra,
@@ -33,6 +35,13 @@ const run = (s: GameState, ...actions: Action[]) => actions.reduce((acc, a) => r
 /** Joue une manche jusqu'au verdict. */
 function toDebate(s: GameState, now = 1000): GameState {
   return run(s, { type: 'BEGIN_ROUND' }, { type: 'REVEAL' }, { type: 'START_DEBATE', now });
+}
+/** Tirage du duel puis perturbation annoncée avant la révélation. */
+function toDuel(s: GameState): GameState {
+  return run(s, { type: 'BEGIN_ROUND' });
+}
+function startDebate(s: GameState, now = 1000): GameState {
+  return run(s, { type: 'REVEAL' }, { type: 'START_DEBATE', now });
 }
 function playRound(s: GameState, note: number): GameState {
   const d = toDebate(s);
@@ -157,14 +166,14 @@ describe('verdict et score', () => {
   it('gain net = max(0, note − pénalités) ; PREUVE ! seulement si joué', () => {
     expect(computeGain(DEFAULT_CONFIG, 1, 2)).toBe(0);
     expect(computeGain(DEFAULT_CONFIG, 3, 1)).toBe(2);
-    let d = toDebate(createGame(setup(4), 8, 0));
-    const r = d.round!;
-    const other = d.players.find((p) => p.id !== r.activeId && p.id !== r.arbiterId)!;
+    const duel = toDuel(createGame(setup(4), 8, 0));
+    const r = duel.round!;
+    const other = duel.players.find((p) => p.id !== r.activeId && p.id !== r.arbiterId)!;
     const end = { type: 'END_DEBATE', now: 3000 } as const;
     // Pas de PREUVE ! jouée : pénalité refusée.
-    const noProof = run(d, end);
+    const noProof = run(startDebate(duel), end);
     expect(run(noProof, { type: 'SUBMIT_VERDICT', note: 3, penalties: { preuve: 1 } })).toBe(noProof);
-    d = run(d, { type: 'PLAY_EFFECT', by: other.id, effect: 'preuve', now: 1500 }, end);
+    const d = run(startDebate(run(duel, { type: 'PLAY_EFFECT', by: other.id, effect: 'preuve', now: 1500 })), end);
     const res = run(d, { type: 'SUBMIT_VERDICT', note: 3, penalties: { preuve: 1 } });
     expect(res.lastResult!.gain).toBe(2);
     expect(run(d, { type: 'SUBMIT_VERDICT', note: 3, penalties: { preuve: 2 } })).toBe(d);
@@ -182,28 +191,112 @@ describe('classement', () => {
   });
 });
 
-describe('victoire', () => {
-  it('termine immédiatement à 15 points ou plus, sans finir le tour de table', () => {
-    let g = createGame(setup(3), 21, 0);
-    const winnerId = g.players[0].id;
-    g = { ...g, players: g.players.map((p) => (p.id === winnerId ? { ...p, score: 13 } : p)) };
-    const end = playRound(g, 3);
-    expect(end.phase).toBe('victory');
-    expect(end.winnerId).toBe(winnerId);
-    expect(end.players[0].score).toBe(16); // points excédentaires conservés
-    expect(run(end, { type: 'BEGIN_ROUND' })).toBe(end);
+/** Fixe les scores (dans l'ordre de table) et le joueur dont c'est le tour. */
+function withScores(g: GameState, scores: number[], turnIndex = 0): GameState {
+  return { ...g, turnIndex, players: g.players.map((p, i) => ({ ...p, score: scores[i] })) };
+}
+
+describe('fin de partie', () => {
+  it('victoire si un seul joueur atteint l’objectif à la fin du tour de table', () => {
+    // J1 commence le tour ; J1 atteint 15, J2 (11) ne peut plus l'atteindre, J3 (12) joue encore.
+    let g = withScores(createGame(setup(3), 21, 0), [13, 11, 12]);
+    g = playRound(g, 3);
+    expect(g.phase).toBe('ranking');
+    expect(g.finalLap).toBe(true);
+    expect(g.players[g.turnIndex].name).toBe('J3'); // J2 sauté
+    g = playRound(g, 1);
+    expect(g.phase).toBe('victory');
+    expect(g.players.find((p) => p.id === g.winnerId)!.name).toBe('J1');
+    expect(g.players[0].score).toBe(16); // points excédentaires conservés
+    expect(run(g, { type: 'BEGIN_ROUND' })).toBe(g);
   });
 
-  it('ne déclare pas de victoire à 14 points', () => {
-    let g = createGame(setup(3), 21, 0);
-    g = { ...g, players: g.players.map((p, i) => (i === 0 ? { ...p, score: 12 } : p)) };
-    expect(playRound(g, 2).phase).toBe('ranking');
+  it('victoire immédiate si personne ne peut plus rattraper', () => {
+    let g = withScores(createGame(setup(4), 5, 0), [14, 3, 4, 11]);
+    g = playRound(g, 1);
+    expect(g.phase).toBe('victory');
+  });
+
+  it('le dernier joueur du tour qui atteint l’objectif gagne sans tour supplémentaire', () => {
+    let g = withScores(createGame(setup(3), 5, 0), [10, 9, 13], 2);
+    g = playRound(g, 2);
+    expect(g.phase).toBe('victory');
+    expect(g.winnerId).toBe(g.players[2].id);
+  });
+
+  it('pas de dernier tour à 14 points', () => {
+    const g = withScores(createGame(setup(3), 21, 0), [12, 0, 0]);
+    const after = playRound(g, 2);
+    expect(after.phase).toBe('ranking');
+    expect(after.finalLap).toBe(false);
+  });
+
+  it('respecte l’objectif choisi (7 points)', () => {
+    let g = withScores(createGame(setup(3, { winScore: 7 }), 1, 0), [5, 0, 0]);
+    g = playRound(g, 2);
+    expect(g.phase).toBe('victory');
+  });
+
+  it('deux joueurs à l’objectif : manche ultime sur un thème, l’arbitre désigne le vainqueur', () => {
+    let g = withScores(createGame(setup(4), 33, 0), [13, 12, 2, 1]);
+    g = playRound(g, 3); // J1 à 16
+    g = playRound(g, 3); // J2 à 15 ; J3 et J4 sont sautés
+    expect(g.phase).toBe('ranking');
+    expect(g.ultimate).not.toBeNull();
+    const [a, b] = g.ultimate!.contenders;
+    expect(new Set([a, b])).toEqual(new Set([g.players[0].id, g.players[1].id]));
+    const d = run(g, { type: 'BEGIN_ROUND' });
+    const r = d.round!;
+    expect(r.kind).toBe('ultimate');
+    expect(r.theme).toBe(g.ultimate!.theme);
+    expect([r.activeId, r.opponentId].sort()).toEqual([a, b].sort());
+    expect([a, b]).not.toContain(r.arbiterId);
+    // Pas de perturbation ni de HELP en manche ultime.
+    expect(checkEffect(d, d.players[2].id, 'preuve')).toBe('ultimate');
+    const v = run(startDebate(d), { type: 'END_DEBATE', now: 5000 });
+    expect(run(v, { type: 'SUBMIT_VERDICT', note: 3, penalties: {} })).toBe(v);
+    expect(run(v, { type: 'SUBMIT_FINAL', winnerId: v.players[3].id })).toBe(v);
+    const end = run(v, { type: 'SUBMIT_FINAL', winnerId: b });
+    expect(end.phase).toBe('victory');
+    expect(end.winnerId).toBe(b);
+  });
+
+  it('trois finalistes : le vainqueur du premier duel affronte le troisième', () => {
+    let g = withScores(createGame(setup(5), 8, 0), [14, 14, 14, 0, 0]);
+    g = playRound(g, 1);
+    g = playRound(g, 1);
+    g = playRound(g, 1);
+    expect(g.ultimate!.contenders).toHaveLength(3);
+    const third = g.ultimate!.contenders[2];
+    const duel1 = run(g, { type: 'BEGIN_ROUND' }, { type: 'REVEAL' }, { type: 'START_DEBATE', now: 0 }, { type: 'END_DEBATE', now: 1 });
+    const w1 = duel1.round!.opponentId;
+    g = run(duel1, { type: 'SUBMIT_FINAL', winnerId: w1 });
+    expect(g.phase).toBe('ranking');
+    const duel2 = run(g, { type: 'BEGIN_ROUND' });
+    expect([duel2.round!.activeId, duel2.round!.opponentId].sort()).toEqual([w1, third].sort());
+    expect(duel2.round!.theme).toBe(g.ultimate!.theme);
+    expect(duel2.round!.questionId).not.toBe(duel1.round!.questionId);
+    const end = run(duel2, { type: 'REVEAL' }, { type: 'START_DEBATE', now: 0 }, { type: 'END_DEBATE', now: 1 }, { type: 'SUBMIT_FINAL', winnerId: third });
+    expect(end.winnerId).toBe(third);
+    // Classement final : vainqueur, puis dernier éliminé, puis premier éliminé, puis les autres.
+    const standings = finalStandings(end).map((r) => r.player.id);
+    expect(standings.slice(0, 3)).toEqual([third, w1, duel1.round!.activeId]);
+    expect(finalStandings(end).map((r) => r.rank)).toEqual([1, 2, 3, 4, 4]);
+  });
+
+  it('règle « ex æquo seulement » : le meilleur score gagne sans manche ultime', () => {
+    const cfg = { ...DEFAULT_CONFIG, finalRule: 'tieOnly' as const };
+    let g = withScores(createGame(setup(3), 2, 0, cfg), [13, 12, 0]);
+    g = playRound(g, 3); // 16
+    g = playRound(g, 3); // 15
+    expect(g.phase).toBe('victory');
+    expect(g.winnerId).toBe(g.players[0].id);
   });
 });
 
 describe('perturbations', () => {
   it('2 jetons par joueur, jamais par le joueur actif ni l’arbitre, pas deux fois le même effet', () => {
-    const d = toDebate(createGame(setup(5), 13, 0));
+    const d = toDuel(createGame(setup(5), 13, 0));
     const r = d.round!;
     const others = d.players.filter((p) => p.id !== r.activeId && p.id !== r.arbiterId);
     expect(checkEffect(d, r.activeId, 'preuve')).toBe('isActive');
@@ -217,21 +310,48 @@ describe('perturbations', () => {
     // Plusieurs effets dans la même manche.
     s = run(s, { type: 'PLAY_EFFECT', by: others[1].id, effect: 'porteParole', now: 3 });
     expect(s.round!.effects).toHaveLength(3);
-    // Annulation : jeton rendu.
+    // Annulation avant la révélation : jeton rendu.
     s = run(s, { type: 'CANCEL_EFFECT', index: 0 });
     expect(s.players.find((p) => p.id === a)!.perturbations).toBe(1);
   });
 
-  it('Le dernier mot lance un minuteur de 30 s qui suit la pause', () => {
-    const d = toDebate(createGame(setup(4), 17, 0), 0);
+  it('uniquement avant la révélation du sujet, jamais pendant le débat', () => {
+    const d = toDuel(createGame(setup(4), 13, 0));
     const r = d.round!;
     const by = d.players.find((p) => p.id !== r.activeId && p.id !== r.arbiterId)!.id;
-    let s = run(d, { type: 'PLAY_EFFECT', by, effect: 'dernierMot', now: 10_000 });
-    const e = s.round!.effects[0];
-    expect(remaining(e.timer!, 20_000)).toBe(20_000);
+    expect(checkEffect(d, by, 'preuve')).toBeNull();
+    const revealed = run(d, { type: 'REVEAL' });
+    expect(checkEffect(revealed, by, 'preuve')).toBe('notNow');
+    const debate = run(revealed, { type: 'START_DEBATE', now: 0 });
+    expect(checkEffect(debate, by, 'preuve')).toBe('notNow');
+    expect(run(debate, { type: 'PLAY_EFFECT', by, effect: 'preuve', now: 1 })).toBe(debate);
+    // Un effet annoncé ne peut plus être annulé une fois le sujet révélé.
+    const played = run(d, { type: 'PLAY_EFFECT', by, effect: 'preuve', now: 1 }, { type: 'REVEAL' });
+    expect(run(played, { type: 'CANCEL_EFFECT', index: 0 })).toBe(played);
+  });
+
+  it('PORTE-PAROLE et TOUS CONTRE 1 seulement à partir de 4 joueurs', () => {
+    const d3 = toDuel(createGame(setup(3), 13, 0));
+    const by3 = d3.round!.opponentId;
+    expect(checkEffect(d3, by3, 'porteParole')).toBe('tooFewPlayers');
+    expect(checkEffect(d3, by3, 'tousContre1')).toBe('tooFewPlayers');
+    expect(checkEffect(d3, by3, 'preuve')).toBeNull();
+    const d4 = toDuel(createGame(setup(4), 13, 0));
+    expect(checkEffect(d4, d4.round!.opponentId, 'porteParole')).toBeNull();
+    expect(checkEffect(d4, d4.round!.opponentId, 'tousContre1')).toBeNull();
+  });
+
+  it('Le dernier mot : minuteur de 30 s lancé avec le débat, qui suit la pause', () => {
+    const d = toDuel(createGame(setup(4), 17, 0));
+    const r = d.round!;
+    const by = d.players.find((p) => p.id !== r.activeId && p.id !== r.arbiterId)!.id;
+    let s = run(d, { type: 'PLAY_EFFECT', by, effect: 'dernierMot', now: 0 });
+    expect(remaining(s.round!.effects[0].timer!, 999_999)).toBe(30_000); // pas encore lancé
+    s = startDebate(s, 10_000);
+    expect(remaining(s.round!.effects[0].timer!, 20_000)).toBe(20_000);
     s = run(s, { type: 'PAUSE', now: 20_000 });
     expect(remaining(s.round!.effects[0].timer!, 99_000)).toBe(20_000);
-    expect(remaining(s.round!.timer, 99_000)).toBe(100_000);
+    expect(remaining(s.round!.timer, 99_000)).toBe(110_000);
   });
 });
 
@@ -255,10 +375,10 @@ describe('HELP', () => {
   });
 
   it('interdit pendant « Tous contre 1 », de nouveau permis quand l’effet se termine', () => {
-    const d = toDebate(createGame(setup(5), 4, 0));
+    const d = toDuel(createGame(setup(5), 4, 0));
     const r = d.round!;
     const by = d.players.find((p) => p.id !== r.activeId && p.id !== r.arbiterId)!.id;
-    let s = run(d, { type: 'PLAY_EFFECT', by, effect: 'tousContre1', now: 1 });
+    let s = startDebate(run(d, { type: 'PLAY_EFFECT', by, effect: 'tousContre1', now: 1 }));
     const helper = availableHelpers(s)[0].id;
     expect(checkHelp(s, helper)).toBe('blockedByEffect');
     expect(run(s, { type: 'USE_HELP', helperId: helper })).toBe(s);

@@ -19,6 +19,8 @@ export interface EffectDef {
   durationSec?: number;
   /** Le HELP est interdit tant que cet effet est actif. */
   blocksHelp?: boolean;
+  /** Nombre minimal de joueurs pour que l'effet ait un sens (ex. il faut des « autres » non arbitres). */
+  minPlayers?: number;
 }
 
 export interface PenaltyDef {
@@ -30,7 +32,20 @@ export interface PenaltyDef {
 }
 
 export interface GameConfig {
-  winScore: number;
+  /** Objectifs proposés à la création de la partie. */
+  winScoreOptions: number[];
+  defaultWinScore: number;
+  /**
+   * Fin de partie. true : quand un joueur atteint l'objectif, on finit le tour de table
+   * avec les joueurs qui peuvent encore l'atteindre. false : victoire immédiate.
+   */
+  finishTableRound: boolean;
+  /**
+   * Qui va en manche ultime à la fin du tour :
+   * 'allQualified' = tous les joueurs ayant atteint l'objectif (s'il y en a au moins 2) ;
+   * 'tieOnly' = seulement les ex æquo en tête (sinon le meilleur score gagne).
+   */
+  finalRule: 'allQualified' | 'tieOnly';
   minPlayers: number;
   maxPlayers: number;
   debateDurations: number[];
@@ -57,7 +72,10 @@ export interface GameConfig {
 }
 
 export const DEFAULT_CONFIG: GameConfig = {
-  winScore: 15,
+  winScoreOptions: [7, 10, 15, 20],
+  defaultWinScore: 15,
+  finishTableRound: true,
+  finalRule: 'allQualified',
   minPlayers: 3,
   maxPlayers: 6,
   debateDurations: [90, 120, 180],
@@ -80,9 +98,9 @@ export const DEFAULT_CONFIG: GameConfig = {
   ],
   effects: [
     { id: 'preuve' },
-    { id: 'porteParole' },
+    { id: 'porteParole', minPlayers: 4 },
     { id: 'sansTonArgument' },
-    { id: 'tousContre1', blocksHelp: true },
+    { id: 'tousContre1', blocksHelp: true, minPlayers: 4 },
     { id: 'dernierMot', durationSec: 30 },
   ],
   penalties: [{ id: 'preuve', value: 1, linkedEffect: 'preuve' }],

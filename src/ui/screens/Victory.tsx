@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { playerById, ranking } from '../../engine/game';
+import { finalStandings, playerById } from '../../engine/game';
 import type { GameState } from '../../engine/types';
 import { t } from '../../i18n';
 import { sfx } from '../../audio/sound';
@@ -9,7 +9,7 @@ import { RankingBoard } from './Ranking';
 
 export function VictoryScreen({ game, reduced, onReplay, onNew, onHome }: { game: GameState; reduced: boolean; onReplay: () => void; onNew: () => void; onHome: () => void }) {
   const winner = playerById(game, game.winnerId!);
-  const ranked = ranking(game.players);
+  const ranked = finalStandings(game);
   const podium = ranked.slice(0, 3);
   useEffect(() => {
     sfx.victory();
@@ -26,6 +26,7 @@ export function VictoryScreen({ game, reduced, onReplay, onNew, onHome }: { game
           <p className="muted">
             {t.common.points(winner.score)} · {t.victory.rounds(game.history.length)}
           </p>
+          {game.ultimate && <span className="pill trophy">🏆 {t.victory.byUltimate}</span>}
         </div>
         <div className="podium">
           {order.map((i) => {
@@ -43,7 +44,7 @@ export function VictoryScreen({ game, reduced, onReplay, onNew, onHome }: { game
           })}
         </div>
         <h2>{t.victory.finalRanking}</h2>
-        <RankingBoard players={game.players} winScore={game.config.winScore} highlightId={winner.id} />
+        <RankingBoard players={game.players} standings={ranked} winScore={game.settings.winScore} highlightId={winner.id} />
       </div>
       <div className="footer-actions stack">
         <Button onClick={onReplay}>{t.victory.replay}</Button>

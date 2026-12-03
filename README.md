@@ -4,7 +4,9 @@
 
 Jeu de débat entre amis, de 3 à 6 joueurs réunis dans la même pièce, sur **un seul téléphone**.
 À chaque manche, le hasard attribue les positions POUR et CONTRE ; un arbitre humain juge la prestation
-du joueur actif (0 à 3 points). Le premier à 15 points gagne.
+du joueur actif (0 à 3 points). Objectif : 7, 10, 15 ou 20 points (15 par défaut).
+Quand un joueur l'atteint, on finit le tour de table ; si plusieurs joueurs ont atteint l'objectif,
+une manche ultime en duel les départage.
 
 Application web installable (PWA) : iPhone, Android et navigateur, jouable hors connexion après la
 première ouverture. Aucun compte, aucun serveur, aucune IA, aucune télémétrie : la partie est
@@ -69,6 +71,9 @@ Garder les `id` existants (ils servent à ne pas répéter un sujet dans une par
 - `maxHelpPerRound` : limite de HELP par manche.
 - `penalties` : seule la pénalité −1 de PREUVE ! est chiffrée pour la V1.
 - `allowNegativeGain` : gain net = max(0, note − pénalités) par défaut.
+- `finishTableRound` : finir le tour de table quand un joueur atteint l'objectif (sinon victoire immédiate).
+- `finalRule` : manche ultime entre tous les joueurs ayant atteint l'objectif (`allQualified`) ou seulement entre ex æquo en tête (`tieOnly`).
+- `effects[].minPlayers` : PORTE-PAROLE et TOUS CONTRE 1 à partir de 4 joueurs.
 - `recycleWhenExhausted` : remise en jeu des questions quand toutes ont été jouées.
 
 ## Choix de la V1
@@ -77,7 +82,11 @@ Garder les `id` existants (ils servent à ne pas répéter un sujet dans une par
   en favorisant ceux qui ont le moins arbitré.
 - Le chronomètre repose sur une heure de fin : il reste exact après une mise en veille ou un rechargement.
   « Le dernier mot » a son propre minuteur de 30 s.
-- L'arbitre saisit les perturbations et les HELP annoncés à voix haute ; il peut annuler une saisie erronée
-  (le jeton est rendu) et terminer « Tous contre 1 ».
+- Les perturbations s'annoncent après le tirage du duel, avant la révélation du sujet (jamais pendant le débat) ;
+  l'arbitre les saisit et peut annuler une erreur (jeton rendu) tant que le sujet n'est pas révélé.
+  Pendant le débat, il peut terminer « Tous contre 1 ». Le minuteur du « Dernier mot » démarre avec le débat.
+- Dernier tour : seuls jouent les joueurs qui peuvent encore atteindre l'objectif (à 3 points ou moins).
+- Manche ultime : thème tiré au sort, duel POUR/CONTRE entre finalistes, l'arbitre désigne le vainqueur.
+  Avec 3 finalistes ou plus, le vainqueur d'un duel affronte le finaliste suivant. Pas de perturbation ni de HELP.
 - Avatars : dessins provisoires en SVG, à remplacer par les illustrations définitives.
 - Les icônes PNG se régénèrent depuis `public/icons/icon.svg` avec `npm run icons` (nécessite Playwright).

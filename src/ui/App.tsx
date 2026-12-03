@@ -24,7 +24,8 @@ type View = 'home' | 'rules' | 'settings' | 'setup' | 'game';
 function setupFrom(game: GameState): GameSetup {
   return {
     players: game.players.map((p) => ({ name: p.name, avatar: p.avatar })),
-    firstPlayerIndex: 0,
+    firstPlayerIndex: game.firstIndex,
+    winScore: game.settings.winScore,
     debateSec: game.settings.debateSec,
     enabledThemes: game.settings.enabledThemes,
   };
@@ -94,7 +95,7 @@ export function App() {
         content = <RankingScreen game={game} onBegin={() => dispatch({ type: 'BEGIN_ROUND' })} onMenu={openMenu} />;
         break;
       case 'duel':
-        content = <DuelScreen key={game.round!.number} game={game} reduced={reduced} onNext={() => dispatch({ type: 'REVEAL' })} onMenu={openMenu} />;
+        content = <DuelScreen key={game.round!.number} game={game} reduced={reduced} dispatch={dispatch} onMenu={openMenu} />;
         break;
       case 'reveal':
         content = <RevealScreen key={game.round!.number} game={game} reduced={reduced} onStart={() => dispatch({ type: 'START_DEBATE', now: Date.now() })} onMenu={openMenu} />;
@@ -103,7 +104,13 @@ export function App() {
         content = <DebateScreen key={game.round!.number} game={game} dispatch={dispatch} onMenu={openMenu} />;
         break;
       case 'verdict':
-        content = <VerdictScreen key={game.round!.number} game={game} onSubmit={(note, penalties) => dispatch({ type: 'SUBMIT_VERDICT', note, penalties })} onMenu={openMenu} />;
+        content = <VerdictScreen
+            key={game.round!.number}
+            game={game}
+            onSubmit={(note, penalties) => dispatch({ type: 'SUBMIT_VERDICT', note, penalties })}
+            onFinal={(winnerId) => dispatch({ type: 'SUBMIT_FINAL', winnerId })}
+            onMenu={openMenu}
+          />;
         break;
       case 'victory':
         content = (

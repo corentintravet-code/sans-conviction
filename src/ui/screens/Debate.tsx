@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { themeColor, type EffectId } from '../../config/gameConfig';
-import { availableHelpers, checkEffect, checkHelp, helpBlocked, playerById } from '../../engine/game';
+import { themeColor } from '../../config/gameConfig';
+import { availableHelpers, checkHelp, helpBlocked, playerById } from '../../engine/game';
 import { isRunning, remaining } from '../../engine/timer';
 import type { Action, GameState, Position } from '../../engine/types';
 import { t } from '../../i18n';
@@ -25,8 +25,7 @@ export function DebateScreen({ game, dispatch, onMenu }: { game: GameState; disp
   const running = isRunning(r.timer);
   const timeUp = left <= 0;
   const pct = left / r.timer.durationMs;
-  const [sheet, setSheet] = useState<'perturb' | 'help' | 'verdict' | null>(null);
-  const [perturber, setPerturber] = useState<string | null>(null);
+  const [sheet, setSheet] = useState<'help' | 'verdict' | null>(null);
 
   // Signal sonore à la fin du chrono (une seule fois).
   const rang = useRef(timeUp);
@@ -38,7 +37,6 @@ export function DebateScreen({ game, dispatch, onMenu }: { game: GameState; disp
     }
   }, [timeUp]);
 
-  const perturbers = game.players.filter((p) => p.id !== r.activeId && p.id !== r.arbiterId);
   const helpReason = helpBlocked(game);
   const helpers = availableHelpers(game);
   const R = 54;
@@ -46,7 +44,7 @@ export function DebateScreen({ game, dispatch, onMenu }: { game: GameState; disp
 
   return (
     <main className="screen debate" style={{ ['--accent' as string]: themeColor(game.config, r.theme) }}>
-      <TopBar title={t.duel.round(r.number)} onMenu={onMenu} right={<span className="pill accent">{t.themes[r.theme]}</span>} />
+      <TopBar title={r.kind === 'ultimate' ? `🏆 ${t.duel.ultimateTitle}` : t.duel.round(r.number)} onMenu={onMenu} right={<span className="pill accent">{t.themes[r.theme]}</span>} />
       <div className="scroll stack">
         <p className="subject small-subject">{questionText(r.questionId)}</p>
 
@@ -99,9 +97,6 @@ export function DebateScreen({ game, dispatch, onMenu }: { game: GameState; disp
                         {t.debate.endEffect}
                       </button>
                     )}
-                    <button className="mini ghost" onClick={() => dispatch({ type: 'CANCEL_EFFECT', index: i })}>
-                      {t.debate.undo}
-                    </button>
                   </li>
                 );
               })}
@@ -124,10 +119,7 @@ export function DebateScreen({ game, dispatch, onMenu }: { game: GameState; disp
 
       <div className="footer-actions stack">
         <div className="row gap">
-          <Button variant="secondary" className="perturb-btn" onClick={() => (setPerturber(null), setSheet('perturb'))}>
-            ⚡ {t.debate.perturbation}
-          </Button>
-          {game.players.length >= game.config.helpMinPlayers && (
+          {r.kind === 'normal' && game.players.length >= game.config.helpMinPlayers && (
             <Button variant="secondary" disabled={!!helpReason} onClick={() => setSheet('help')}>
               ✋ {t.debate.help} ({active.help})
             </Button>
@@ -145,51 +137,6 @@ export function DebateScreen({ game, dispatch, onMenu }: { game: GameState; disp
           </Button>
         </div>
       </div>
-
-      {sheet === 'perturb' && (
-        <Sheet title={perturber ? t.debate.whichEffect : t.debate.whoPlays} onClose={() => setSheet(null)}>
-          {!perturber ? (
-            <ul className="choice-list">
-              {perturbers.map((p) => (
-                <li key={p.id}>
-                  <button className="choice" disabled={p.perturbations <= 0} onClick={() => setPerturber(p.id)}>
-                    <Avatar id={p.avatar} size={40} />
-                    <span className="choice-main">
-                      <strong>{p.name}</strong>
-                      <small>{p.perturbations > 0 ? t.debate.tokensLeft(p.perturbations) : t.effectRefusals.noToken}</small>
-                    </span>
-                    <span className="tok tok-p">⚡{p.perturbations}</span>
-                  </button>
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <ul className="choice-list">
-              {game.config.effects.map((e) => {
-                const why = checkEffect(game, perturber, e.id as EffectId);
-                return (
-                  <li key={e.id}>
-                    <button
-                      className="choice effect"
-                      disabled={!!why}
-                      onClick={() => {
-                        dispatch({ type: 'PLAY_EFFECT', by: perturber, effect: e.id as EffectId, now: Date.now() });
-                        sfx.perturb();
-                        setSheet(null);
-                      }}
-                    >
-                      <span className="choice-main">
-                        <strong>{t.effects[e.id as EffectId].name}</strong>
-                        <small>{why ? t.effectRefusals[why] : t.effects[e.id as EffectId].rule}</small>
-                      </span>
-                    </button>
-                  </li>
-                );
-              })}
-            </ul>
-          )}
-        </Sheet>
-      )}
 
       {sheet === 'help' && (
         <Sheet title={t.debate.helpTitle(active.name)} onClose={() => setSheet(null)}>

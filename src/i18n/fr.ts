@@ -45,6 +45,8 @@ export const fr = {
     firstPlayerHint: 'Le premier à avoir eu le droit de vote (le plus âgé).',
     starts: 'Commence',
     duration: 'Durée du débat',
+    winScore: 'Objectif de points',
+    winScoreValue: (n: number) => `${n} pts`,
     seconds: (s: number) => `${s} s`,
     themes: 'Familles de questions',
     themeOff: 'désactivée',
@@ -57,6 +59,7 @@ export const fr = {
       duplicateAvatar: 'Chaque joueur doit choisir un personnage différent.',
       noTheme: 'Activez au moins une famille de questions.',
       badFirstPlayer: 'Choisissez qui commence.',
+      badWinScore: 'Choisissez un objectif de points.',
     } satisfies Record<SetupError, string>,
   },
 
@@ -68,6 +71,11 @@ export const fr = {
     startRound: 'Lancer la manche',
     gained: (name: string, n: number) => (n > 0 ? `${name} gagne ${n} point${n > 1 ? 's' : ''} !` : `${name} ne marque pas cette fois.`),
     tokens: 'Jetons',
+    finalLap: (name: string, goal: number, min: number) =>
+      `Dernier tour ! ${name} a atteint ${goal} points. On finit le tour de table : seuls les joueurs à ${min} points ou plus jouent encore.`,
+    ultimateIntro: (names: string, theme: string) => `Plusieurs joueurs ont atteint l’objectif ! Manche ultime entre ${names}, sur le thème « ${theme} ».`,
+    ultimateNext: (winner: string, next: string) => `${winner} remporte le duel et affronte maintenant ${next}.`,
+    startUltimate: 'Lancer la manche ultime',
   },
 
   duel: {
@@ -78,6 +86,10 @@ export const fr = {
     drawing: 'Tirage du contradicteur…',
     vs: 'VS',
     reveal: 'Révéler le sujet',
+    perturbTitle: 'Perturbations',
+    perturbHint: 'C’est le moment : annoncez vos perturbations avant la révélation du sujet.',
+    ultimateTitle: 'Manche ultime',
+    finalist: 'Finaliste',
   },
 
   reveal: {
@@ -124,6 +136,9 @@ export const fr = {
     net: 'Gain de la manche',
     confirm: 'Valider le verdict',
     noPenaltyAvailable: 'Aucune pénalité possible cette manche.',
+    ultimateQuestion: 'Qui a le plus convaincu ?',
+    ultimateHint: (name: string) => `${name}, désigne le vainqueur de la manche ultime.`,
+    ultimateConfirm: (name: string) => `Désigner ${name} vainqueur`,
   },
 
   victory: {
@@ -134,6 +149,7 @@ export const fr = {
     newGame: 'Nouvelle partie',
     home: 'Accueil',
     rounds: (n: number) => `${n} manche${n > 1 ? 's' : ''} jouée${n > 1 ? 's' : ''}`,
+    byUltimate: 'Vainqueur de la manche ultime',
   },
 
   settings: {
@@ -165,7 +181,9 @@ export const fr = {
   } satisfies Record<EffectId, { name: string; rule: string }>,
 
   effectRefusals: {
-    notDebate: 'Seulement pendant le débat.',
+    notNow: 'Seulement avant la révélation du sujet.',
+    ultimate: 'Pas de perturbation pendant la manche ultime.',
+    tooFewPlayers: 'À partir de 4 joueurs.',
     isActive: 'Le joueur actif ne peut pas se perturber.',
     isArbiter: 'L’arbitre ne joue pas de perturbation.',
     noToken: 'Plus de jeton Perturbation.',
@@ -175,6 +193,7 @@ export const fr = {
 
   helpRefusals: {
     notDebate: 'Seulement pendant le débat.',
+    ultimate: 'Pas de HELP pendant la manche ultime.',
     tooFewPlayers: 'HELP disponible à partir de 4 joueurs.',
     noToken: 'Plus de jeton HELP.',
     blockedByEffect: 'Pas de HELP pendant « Tous contre 1 ».',
@@ -203,7 +222,7 @@ export const fr = {
     sections: [
       {
         h: 'Le but',
-        p: 'Être le premier à atteindre 15 points. Chaque manche, un joueur défend une position tirée au hasard — POUR ou CONTRE — peu importe ce qu’il pense vraiment.',
+        p: 'Atteindre l’objectif de points (7, 10, 15 ou 20, choisi en début de partie). Chaque manche, un joueur défend une position tirée au hasard — POUR ou CONTRE — peu importe ce qu’il pense vraiment.',
       },
       {
         h: 'Une manche',
@@ -215,7 +234,7 @@ export const fr = {
       },
       {
         h: 'Perturbations',
-        p: 'Chaque joueur a 2 jetons pour toute la partie. Ceux qui ne sont ni joueur actif ni arbitre peuvent en jouer contre le joueur actif : PREUVE !, PORTE-PAROLE, SANS TON ARGUMENT, TOUS CONTRE 1, LE DERNIER MOT. Annoncez-la à voix haute ; l’arbitre la saisit.',
+        p: 'Chaque joueur a 2 jetons pour toute la partie. Ceux qui ne sont ni joueur actif ni arbitre peuvent en jouer contre le joueur actif, une fois le duel tiré et AVANT la révélation du sujet (jamais pendant le débat) : PREUVE !, PORTE-PAROLE, SANS TON ARGUMENT, TOUS CONTRE 1, LE DERNIER MOT. PORTE-PAROLE et TOUS CONTRE 1 : à partir de 4 joueurs. Annoncez-la à voix haute ; l’arbitre la saisit.',
       },
       {
         h: 'HELP',
@@ -223,7 +242,7 @@ export const fr = {
       },
       {
         h: 'Fin de partie',
-        p: 'Dès qu’un joueur atteint 15 points, la partie s’arrête : il gagne, sans finir le tour de table.',
+        p: 'Quand un joueur atteint l’objectif, on finit le tour de table par équité : seuls jouent encore ceux qui peuvent l’atteindre (à 3 points ou moins de l’objectif). Un seul joueur à l’objectif : il gagne. Deux ou plus : manche ultime, en duel sur un thème tiré au sort ; l’arbitre désigne le vainqueur.',
       },
     ],
     neutral: 'L’application organise le jeu ; elle ne juge jamais une opinion.',

@@ -12,7 +12,7 @@ import type { Action, GameSetup, GameState, Player, Round, RoundResult } from '.
 
 // ---------------------------------------------------------------- création
 
-export type SetupError = 'tooFewPlayers' | 'tooManyPlayers' | 'emptyName' | 'duplicateName' | 'duplicateAvatar' | 'noTheme' | 'badFirstPlayer';
+export type SetupError = 'tooFewPlayers' | 'tooManyPlayers' | 'emptyName' | 'duplicateName' | 'duplicateAvatar' | 'noTheme' | 'badFirstPlayer' | 'badWinScore';
 
 export function validateSetup(setup: GameSetup, config: GameConfig = DEFAULT_CONFIG): SetupError | null {
   const n = setup.players.length;
@@ -24,6 +24,7 @@ export function validateSetup(setup: GameSetup, config: GameConfig = DEFAULT_CON
   if (new Set(setup.players.map((p) => p.avatar)).size !== n) return 'duplicateAvatar';
   if (setup.enabledThemes.length === 0) return 'noTheme';
   if (setup.firstPlayerIndex < 0 || setup.firstPlayerIndex >= n) return 'badFirstPlayer';
+  if (!Number.isInteger(setup.winScore) || setup.winScore < 1) return 'badWinScore';
   return null;
 }
 
@@ -40,13 +41,16 @@ export function createGame(setup: GameSetup, seed: number, now: number, config: 
     arbiterCount: 0,
   }));
   return {
-    schema: 1,
+    schema: 2,
     id: `g${now.toString(36)}${(seed >>> 0).toString(36)}`,
     createdAt: now,
     config,
-    settings: { debateSec: setup.debateSec, enabledThemes: [...setup.enabledThemes] },
+    settings: { winScore: setup.winScore, debateSec: setup.debateSec, enabledThemes: [...setup.enabledThemes] },
     players,
     turnIndex: setup.firstPlayerIndex,
+    firstIndex: setup.firstPlayerIndex,
+    finalLap: false,
+    ultimate: null,
     phase: 'ranking',
     round: null,
     usedQuestionIds: [],
@@ -85,6 +89,24 @@ export function ranking(players: Player[]): RankedPlayer[] {
   }));
 }
 
+/**
+ * Classement final : le vainqueur en tête, puis les finalistes de la manche ultime
+ * (le dernier éliminé d'abord), puis les autres joueurs par points.
+ */
+export function finalStandings(state: GameState): RankedPlayer[] {
+  if (!state.winnerId) return ranking(state.players);
+  const head: string[] = [state.winnerId];
+  const duels = state.ultimate?.duels ?? [];
+  for (let i = duels.length - 1; i >= 0; i--) {
+    const d = duels[i];
+    const loser = d.winnerId === d.aId ? d.bId : d.aId;
+    if (!head.includes(loser)) head.push(loser);
+  }
+  const top = head.map((id, i) => ({ player: playerById(state, id), rank: i + 1 }));
+  const rest = ranking(state.players.filter((p) => !head.includes(p.id))).map((r) => ({ ...r, rank: r.rank + head.length }));
+  return [...top, ...rest];
+}
+
 export function rankOf(players: Player[], id: string): number {
   return ranking(players).find((r) => r.player.id === id)!.rank;
 }
@@ -96,22 +118,26 @@ export function remainingQuestions(state: GameState, questions: Question[]): Que
   return questions.filter((q) => enabled.has(q.theme) && !used.has(q.id));
 }
 
-function drawQuestion(state: GameState, questions: Question[], rng: Rng): { question: Question; used: string[] } {
-  const enabled = new Set(state.settings.enabledThemes);
+function themeOrder(state: GameState, a: ThemeId, b: ThemeId): number {
+  return state.config.themes.findIndex((t) => t.id === a) - state.config.themes.findIndex((t) => t.id === b);
+}
+
+function drawQuestion(state: GameState, questions: Question[], rng: Rng, onlyTheme?: ThemeId): { question: Question; used: string[] } {
+  const allowed = new Set<ThemeId>(onlyTheme ? [onlyTheme] : state.settings.enabledThemes);
   let used = state.usedQuestionIds;
-  let pool = questions.filter((q) => enabled.has(q.theme) && !used.includes(q.id));
+  let pool = questions.filter((q) => allowed.has(q.theme) && !used.includes(q.id));
   if (pool.length === 0) {
-    if (!state.config.recycleWhenExhausted) throw new Error('Plus aucune question disponible');
-    // Toutes les questions des familles actives ont été jouées : on remet ces familles en jeu.
-    used = used.filter((id) => !questions.some((q) => q.id === id && enabled.has(q.theme)));
-    pool = questions.filter((q) => enabled.has(q.theme) && !used.includes(q.id));
+    if (!state.config.recycleWhenExhausted && !onlyTheme) throw new Error('Plus aucune question disponible');
+    // Toutes les questions autorisées ont été jouées : on les remet en jeu.
+    used = used.filter((id) => !questions.some((q) => q.id === id && allowed.has(q.theme)));
+    pool = questions.filter((q) => allowed.has(q.theme) && !used.includes(q.id));
     if (pool.length === 0) throw new Error('Aucune question pour les familles actives');
   }
   let question: Question;
   if (state.config.themeDraw === 'uniform') {
     const themes = [...new Set(pool.map((q) => q.theme))] as ThemeId[];
     // Ordre stable des familles pour que le tirage soit reproductible.
-    themes.sort((a, b) => state.config.themes.findIndex((t) => t.id === a) - state.config.themes.findIndex((t) => t.id === b));
+    themes.sort((a, b) => themeOrder(state, a, b));
     const theme = rng.pick(themes);
     question = rng.pick(pool.filter((q) => q.theme === theme));
   } else {
@@ -120,13 +146,32 @@ function drawQuestion(state: GameState, questions: Question[], rng: Rng): { ques
   return { question, used: [...used, question.id] };
 }
 
+/** Gain maximal d'une manche (3 points). */
+export function maxGain(config: GameConfig): number {
+  return Math.max(...config.verdictNotes);
+}
+
+/** Pendant le dernier tour, seuls jouent ceux qui peuvent encore atteindre l'objectif. */
+export function canStillReach(state: GameState, p: Player): boolean {
+  return p.score + maxGain(state.config) >= state.settings.winScore;
+}
+
+/** Score minimal pour jouer le dernier tour (ex. 12 pour un objectif de 15). */
+export function finalLapThreshold(state: GameState): number {
+  return Math.max(0, state.settings.winScore - maxGain(state.config));
+}
+
 // ---------------------------------------------------------------- règles des perturbations et HELP
 
-export type EffectRefusal = 'notDebate' | 'isActive' | 'isArbiter' | 'noToken' | 'alreadyActive' | 'unknownPlayer';
+export type EffectRefusal = 'notNow' | 'ultimate' | 'tooFewPlayers' | 'isActive' | 'isArbiter' | 'noToken' | 'alreadyActive' | 'unknownPlayer';
 
 export function checkEffect(state: GameState, by: string, effect: EffectId): EffectRefusal | null {
   const r = state.round;
-  if (state.phase !== 'debate' || !r) return 'notDebate';
+  // Les perturbations s'annoncent après le tirage du duel, avant la révélation du sujet.
+  if (state.phase !== 'duel' || !r) return 'notNow';
+  if (r.kind === 'ultimate') return 'ultimate';
+  const def = state.config.effects.find((e) => e.id === effect);
+  if (def?.minPlayers && state.players.length < def.minPlayers) return 'tooFewPlayers';
   const p = state.players.find((x) => x.id === by);
   if (!p) return 'unknownPlayer';
   if (by === r.activeId) return 'isActive';
@@ -137,11 +182,12 @@ export function checkEffect(state: GameState, by: string, effect: EffectId): Eff
   return null;
 }
 
-export type HelpRefusal = 'notDebate' | 'tooFewPlayers' | 'noToken' | 'blockedByEffect' | 'badHelper' | 'roundLimit';
+export type HelpRefusal = 'notDebate' | 'ultimate' | 'tooFewPlayers' | 'noToken' | 'blockedByEffect' | 'badHelper' | 'roundLimit';
 
 export function helpBlocked(state: GameState): HelpRefusal | null {
   const r = state.round;
   if (state.phase !== 'debate' || !r) return 'notDebate';
+  if (r.kind === 'ultimate') return 'ultimate';
   if (state.players.length < state.config.helpMinPlayers) return 'tooFewPlayers';
   if (playerById(state, r.activeId).help <= 0) return 'noToken';
   const blocking = new Set(state.config.effects.filter((e) => e.blocksHelp).map((e) => e.id));
@@ -179,6 +225,53 @@ export function computeGain(config: GameConfig, note: number, penalty: number): 
   return config.allowNegativeGain ? raw : Math.max(0, raw);
 }
 
+// ---------------------------------------------------------------- fin de partie
+
+function victory(state: GameState, winnerId: string): GameState {
+  return { ...state, phase: 'victory', winnerId, round: null };
+}
+
+/** Le tour de table est fini : un seul qualifié gagne, sinon manche ultime. */
+function resolveEnd(state: GameState, rng: Rng): GameState {
+  const goal = state.settings.winScore;
+  const qualified = ranking(state.players)
+    .map((r) => r.player)
+    .filter((p) => p.score >= goal);
+  let contenders = qualified;
+  if (state.config.finalRule === 'tieOnly' && qualified.length > 0) {
+    contenders = qualified.filter((p) => p.score === qualified[0].score);
+  }
+  if (contenders.length <= 1) return victory(state, (contenders[0] ?? qualified[0]).id);
+  // Thème de la manche ultime : tiré parmi les familles actives.
+  const themes = [...state.settings.enabledThemes].sort((a, b) => themeOrder(state, a, b));
+  const theme = rng.pick(themes);
+  return {
+    ...state,
+    seed: rng.seed,
+    phase: 'ranking',
+    round: null,
+    ultimate: { theme, contenders: contenders.map((p) => p.id), duels: [] },
+  };
+}
+
+/** Après un verdict : joueur suivant, dernier tour, ou fin de partie. */
+function advanceTurn(state: GameState, activeReachedGoal: boolean, rng: Rng): GameState {
+  const n = state.players.length;
+  if (!state.config.finishTableRound) {
+    if (activeReachedGoal) return victory(state, state.players[state.turnIndex].id);
+    return { ...state, phase: 'ranking', turnIndex: (state.turnIndex + 1) % n };
+  }
+  const finalLap = state.finalLap || activeReachedGoal;
+  if (!finalLap) return { ...state, phase: 'ranking', turnIndex: (state.turnIndex + 1) % n };
+  // Dernier tour : on va jusqu'au bout du tour de table, en sautant ceux qui ne peuvent plus atteindre l'objectif.
+  let i = state.turnIndex;
+  for (;;) {
+    i = (i + 1) % n;
+    if (i === state.firstIndex) return resolveEnd({ ...state, finalLap }, rng);
+    if (canStillReach(state, state.players[i])) return { ...state, finalLap, phase: 'ranking', turnIndex: i };
+  }
+}
+
 // ---------------------------------------------------------------- réducteur
 
 export function reduce(state: GameState, action: Action, questions: Question[]): GameState {
@@ -186,15 +279,29 @@ export function reduce(state: GameState, action: Action, questions: Question[]):
     case 'BEGIN_ROUND': {
       if (state.phase !== 'ranking') return state;
       const rng = new Rng(state.seed);
-      const active = activePlayer(state);
-      const opponent = rng.pick(state.players.filter((p) => p.id !== active.id));
-      const candidates = state.players.filter((p) => p.id !== active.id && p.id !== opponent.id);
+      const u = state.ultimate;
+      let active: Player;
+      let opponent: Player;
+      let candidates: Player[];
+      if (u) {
+        active = playerById(state, u.contenders[0]);
+        opponent = playerById(state, u.contenders[1]);
+        const others = state.players.filter((p) => p.id !== active.id && p.id !== opponent.id);
+        // L'arbitre est de préférence un joueur qui n'est pas finaliste.
+        const neutral = others.filter((p) => !u.contenders.includes(p.id));
+        candidates = neutral.length > 0 ? neutral : others;
+      } else {
+        active = activePlayer(state);
+        opponent = rng.pick(state.players.filter((p) => p.id !== active.id));
+        candidates = state.players.filter((p) => p.id !== active.id && p.id !== opponent.id);
+      }
       const minCount = Math.min(...candidates.map((p) => p.arbiterCount));
       const arbiter = rng.pick(candidates.filter((p) => p.arbiterCount === minCount));
-      const { question, used } = drawQuestion(state, questions, rng);
+      const { question, used } = drawQuestion(state, questions, rng, u?.theme);
       const activePosition = rng.next() < 0.5 ? 'POUR' : 'CONTRE';
       const round: Round = {
-        number: state.history.length + 1,
+        kind: u ? 'ultimate' : 'normal',
+        number: state.history.length + (u?.duels.length ?? 0) + 1,
         activeId: active.id,
         opponentId: opponent.id,
         arbiterId: arbiter.id,
@@ -221,7 +328,10 @@ export function reduce(state: GameState, action: Action, questions: Question[]):
 
     case 'START_DEBATE': {
       if (state.phase !== 'reveal' || !state.round) return state;
-      return { ...state, phase: 'debate', round: { ...state.round, timer: startTimer(state.round.timer, action.now) } };
+      const r = state.round;
+      // Les effets annoncés avant le sujet (ex. « Le dernier mot ») démarrent avec le débat.
+      const effects = r.effects.map((e) => (e.timer && e.active ? { ...e, timer: startTimer(e.timer, action.now) } : e));
+      return { ...state, phase: 'debate', round: { ...r, timer: startTimer(r.timer, action.now), effects } };
     }
 
     case 'PAUSE':
@@ -253,8 +363,7 @@ export function reduce(state: GameState, action: Action, questions: Question[]):
       if (checkEffect(state, action.by, action.effect)) return state;
       const r = state.round!;
       const def = state.config.effects.find((e) => e.id === action.effect);
-      let timer = def?.durationSec ? createTimer(def.durationSec * 1000) : undefined;
-      if (timer && r.timer.endsAt !== null) timer = startTimer(timer, action.now);
+      const timer = def?.durationSec ? createTimer(def.durationSec * 1000) : undefined;
       return {
         ...state,
         players: state.players.map((p) => (p.id === action.by ? { ...p, perturbations: p.perturbations - 1 } : p)),
@@ -272,10 +381,10 @@ export function reduce(state: GameState, action: Action, questions: Question[]):
     }
 
     case 'CANCEL_EFFECT': {
-      // Correction d'une erreur de saisie : l'effet est retiré et le jeton rendu.
+      // Correction d'une erreur de saisie, avant la révélation : l'effet est retiré et le jeton rendu.
       const r = state.round;
       const e = r?.effects[action.index];
-      if (state.phase !== 'debate' || !r || !e) return state;
+      if (state.phase !== 'duel' || !r || !e) return state;
       return {
         ...state,
         players: state.players.map((p) => (p.id === e.by ? { ...p, perturbations: p.perturbations + 1 } : p)),
@@ -304,7 +413,7 @@ export function reduce(state: GameState, action: Action, questions: Question[]):
     }
 
     case 'SUBMIT_VERDICT': {
-      if (state.phase !== 'verdict' || !state.round) return state;
+      if (state.phase !== 'verdict' || !state.round || state.round.kind !== 'normal') return state;
       if (!state.config.verdictNotes.includes(action.note)) return state;
       const limits = penaltyLimits(state);
       let penalty = 0;
@@ -330,17 +439,26 @@ export function reduce(state: GameState, action: Action, questions: Question[]):
         gain,
         scoreAfter,
       };
-      const won = scoreAfter >= state.config.winScore;
-      return {
-        ...state,
-        players,
-        history: [...state.history, result],
-        lastResult: result,
-        round: null,
-        phase: won ? 'victory' : 'ranking',
-        winnerId: won ? r.activeId : null,
-        turnIndex: won ? state.turnIndex : (state.turnIndex + 1) % state.players.length,
+      const next: GameState = { ...state, players, history: [...state.history, result], lastResult: result, round: null };
+      const rng = new Rng(state.seed);
+      return advanceTurn(next, scoreAfter >= state.settings.winScore, rng);
+    }
+
+    case 'SUBMIT_FINAL': {
+      const r = state.round;
+      const u = state.ultimate;
+      if (state.phase !== 'verdict' || !r || r.kind !== 'ultimate' || !u) return state;
+      if (action.winnerId !== r.activeId && action.winnerId !== r.opponentId) return state;
+      const loserId = action.winnerId === r.activeId ? r.opponentId : r.activeId;
+      // Le vainqueur du duel reste en tête de file et affronte le finaliste suivant.
+      const contenders = [action.winnerId, ...u.contenders.filter((id) => id !== action.winnerId && id !== loserId)];
+      const ultimate = {
+        ...u,
+        contenders,
+        duels: [...u.duels, { aId: r.activeId, bId: r.opponentId, winnerId: action.winnerId, questionId: r.questionId }],
       };
+      if (contenders.length === 1) return victory({ ...state, ultimate }, action.winnerId);
+      return { ...state, ultimate, round: null, phase: 'ranking' };
     }
   }
 }

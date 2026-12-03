@@ -38,7 +38,7 @@ export function loadGame(store: KV | null = defaultStore()): GameState | null {
     const raw = store?.getItem(GAME_KEY);
     if (!raw) return null;
     const s = JSON.parse(raw) as GameState;
-    if (s?.schema !== 1 || !Array.isArray(s.players)) return null;
+    if (s?.schema !== 2 || !Array.isArray(s.players)) return null;
     return s;
   } catch {
     return null;

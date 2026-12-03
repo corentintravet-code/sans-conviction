@@ -1,23 +1,26 @@
 import { useEffect, useState } from 'react';
 import { playerById, rankOf } from '../../engine/game';
-import type { GameState } from '../../engine/types';
+import type { Action, GameState } from '../../engine/types';
+import { PerturbationPanel } from '../components/Perturbations';
 import { t } from '../../i18n';
 import { sfx } from '../../audio/sound';
 import { Avatar } from '../components/Avatar';
 import { Button, TopBar } from '../components/common';
 
 /** Tirage du duel : le contradicteur « roule » parmi les autres joueurs, puis l'arbitre apparaît. */
-export function DuelScreen({ game, reduced, onNext, onMenu }: { game: GameState; reduced: boolean; onNext: () => void; onMenu: () => void }) {
+export function DuelScreen({ game, reduced, dispatch, onMenu }: { game: GameState; reduced: boolean; dispatch: (a: Action) => void; onMenu: () => void }) {
   const r = game.round!;
+  const ultimate = r.kind === 'ultimate';
   const active = playerById(game, r.activeId);
   const opponent = playerById(game, r.opponentId);
   const arbiter = playerById(game, r.arbiterId);
   const others = game.players.filter((p) => p.id !== active.id);
-  const [step, setStep] = useState(reduced ? 2 : 0); // 0 tirage, 1 VS, 2 arbitre
+  // En manche ultime, les finalistes sont connus : pas de tirage du contradicteur.
+  const [step, setStep] = useState(reduced || ultimate ? 2 : 0); // 0 tirage, 1 VS, 2 arbitre
   const [spin, setSpin] = useState(0);
 
   useEffect(() => {
-    if (reduced) return;
+    if (reduced || ultimate) return;
     let i = 0;
     const id = window.setInterval(() => {
       i++;
@@ -31,16 +34,16 @@ export function DuelScreen({ game, reduced, onNext, onMenu }: { game: GameState;
       }
     }, 90 + 0);
     return () => window.clearInterval(id);
-  }, [reduced]);
+  }, [reduced, ultimate]);
 
   const shownOpp = step === 0 ? others[spin % others.length] : opponent;
   return (
     <main className="screen duel">
-      <TopBar title={t.duel.round(r.number)} onMenu={onMenu} />
+      <TopBar title={ultimate ? `🏆 ${t.duel.ultimateTitle}` : t.duel.round(r.number)} onMenu={onMenu} />
       <div className="scroll">
         <div className="vs-stage">
           <div className="fighter left">
-            <div className="role">{t.duel.active}</div>
+            <div className="role">{ultimate ? t.duel.finalist : t.duel.active}</div>
             <Avatar id={active.avatar} size={110} />
             <strong>{active.name}</strong>
             <small>
@@ -49,7 +52,7 @@ export function DuelScreen({ game, reduced, onNext, onMenu }: { game: GameState;
           </div>
           <div className={`vs ${step >= 1 ? 'bang' : ''}`}>{t.duel.vs}</div>
           <div className={`fighter right ${step === 0 ? 'spinning' : 'landed'}`}>
-            <div className="role">{t.duel.opponent}</div>
+            <div className="role">{ultimate ? t.duel.finalist : t.duel.opponent}</div>
             <Avatar id={shownOpp.avatar} size={110} />
             <strong>{step === 0 ? '…' : opponent.name}</strong>
             <small>{step === 0 ? t.duel.drawing : t.common.points(opponent.score)}</small>
@@ -65,9 +68,10 @@ export function DuelScreen({ game, reduced, onNext, onMenu }: { game: GameState;
             <div className="tag-name">{arbiter.name}</div>
           </div>
         </div>
+        {!ultimate && step >= 2 && <PerturbationPanel game={game} dispatch={dispatch} />}
       </div>
       <div className="footer-actions">
-        <Button onClick={onNext} disabled={step < 2}>
+        <Button onClick={() => dispatch({ type: 'REVEAL' })} disabled={step < 2}>
           {t.duel.reveal}
         </Button>
       </div>

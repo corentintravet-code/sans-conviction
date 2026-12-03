@@ -1164,3 +1164,33 @@ p {
     transition-duration: 0.001ms !important;
   }
 }
+
+/* ------------------------------------------------ dernier tour / manche ultime */
+.final-banner {
+  text-align: center;
+  font-weight: 700;
+  padding: 12px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(255, 210, 31, 0.18), rgba(255, 61, 139, 0.18));
+  border: 1px solid rgba(255, 210, 31, 0.45);
+  line-height: 1.4;
+}
+.perturb-panel {
+  margin-top: 22px;
+}
+.perturb-panel .hint {
+  font-size: 0.85rem;
+}
+.final-pick {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.final-pick .note-card {
+  align-items: center;
+  text-align: center;
+}
+.pill.trophy {
+  background: rgba(255, 210, 31, 0.15);
+  color: #ffd21f;
+}

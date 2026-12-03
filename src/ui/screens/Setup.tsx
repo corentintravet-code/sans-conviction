@@ -27,6 +27,7 @@ export function Setup({ initial, onStart, onBack }: { initial: GameSetup | null;
   });
   const [firstKey, setFirstKey] = useState<number>(() => rows[initial?.firstPlayerIndex ?? 0]?.key ?? rows[0].key);
   const [debateSec, setDebateSec] = useState(initial?.debateSec ?? cfg.defaultDebateSec);
+  const [winScore, setWinScore] = useState(initial?.winScore ?? cfg.defaultWinScore);
   const [themes, setThemes] = useState<ThemeId[]>(initial?.enabledThemes ?? cfg.themes.map((th) => th.id));
   const [picking, setPicking] = useState<number | null>(null);
   const [showErrors, setShowErrors] = useState(false);
@@ -35,6 +36,7 @@ export function Setup({ initial, onStart, onBack }: { initial: GameSetup | null;
   const setup: GameSetup = {
     players: rows.map(({ name, avatar }) => ({ name, avatar })),
     firstPlayerIndex: firstIndex,
+    winScore,
     debateSec,
     enabledThemes: themes,
   };
@@ -117,6 +119,17 @@ export function Setup({ initial, onStart, onBack }: { initial: GameSetup | null;
         <p className="muted small">
           <strong>{t.setup.firstPlayer}</strong> {t.setup.firstPlayerHint}
         </p>
+
+        <section className="card">
+          <h2>{t.setup.winScore}</h2>
+          <div className="segmented" role="radiogroup" aria-label={t.setup.winScore}>
+            {cfg.winScoreOptions.map((n) => (
+              <button key={n} role="radio" aria-checked={winScore === n} className={winScore === n ? 'on' : ''} onClick={() => setWinScore(n)}>
+                {t.setup.winScoreValue(n)}
+              </button>
+            ))}
+          </div>
+        </section>
 
         <section className="card">
           <h2>{t.setup.duration}</h2>

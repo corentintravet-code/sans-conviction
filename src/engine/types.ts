@@ -33,7 +33,10 @@ export type Phase =
   | 'verdict' // l'arbitre note
   | 'victory';
 
+export type RoundKind = 'normal' | 'ultimate';
+
 export interface Round {
+  kind: RoundKind;
   number: number;
   activeId: string;
   opponentId: string;
@@ -60,19 +63,40 @@ export interface RoundResult {
   scoreAfter: number;
 }
 
+export interface FinalDuel {
+  aId: string;
+  bId: string;
+  winnerId: string;
+  questionId: string;
+}
+
+/** Manche ultime : duels entre finalistes sur un même thème jusqu'à ce qu'il n'en reste qu'un. */
+export interface Ultimate {
+  theme: ThemeId;
+  /** Finalistes encore en lice, dans l'ordre de passage. */
+  contenders: string[];
+  duels: FinalDuel[];
+}
+
 export interface GameSettings {
+  winScore: number;
   debateSec: number;
   enabledThemes: ThemeId[];
 }
 
 export interface GameState {
-  schema: 1;
+  schema: 2;
   id: string;
   createdAt: number;
   config: GameConfig;
   settings: GameSettings;
   players: Player[]; // ordre autour de la table = ordre des tours
   turnIndex: number;
+  /** Joueur qui ouvre chaque tour de table. */
+  firstIndex: number;
+  /** Un joueur a atteint l'objectif : on finit le tour de table. */
+  finalLap: boolean;
+  ultimate: Ultimate | null;
   phase: Phase;
   round: Round | null;
   usedQuestionIds: string[];
@@ -91,6 +115,7 @@ export interface PlayerSetup {
 export interface GameSetup {
   players: PlayerSetup[];
   firstPlayerIndex: number;
+  winScore: number;
   debateSec: number;
   enabledThemes: ThemeId[];
 }
@@ -107,4 +132,5 @@ export type Action =
   | { type: 'CANCEL_EFFECT'; index: number }
   | { type: 'USE_HELP'; helperId: string }
   | { type: 'CANCEL_HELP'; index: number }
-  | { type: 'SUBMIT_VERDICT'; note: number; penalties: Record<string, number> };
+  | { type: 'SUBMIT_VERDICT'; note: number; penalties: Record<string, number> }
+  | { type: 'SUBMIT_FINAL'; winnerId: string };
