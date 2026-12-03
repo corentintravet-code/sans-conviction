@@ -1,0 +1,69 @@
+import { useState } from 'react';
+import { computeGain, penaltyLimits, playerById } from '../../engine/game';
+import type { GameState } from '../../engine/types';
+import { t } from '../../i18n';
+import { Avatar } from '../components/Avatar';
+import { Button, TopBar } from '../components/common';
+
+export function VerdictScreen({ game, onSubmit, onMenu }: { game: GameState; onSubmit: (note: number, penalties: Record<string, number>) => void; onMenu: () => void }) {
+  const r = game.round!;
+  const active = playerById(game, r.activeId);
+  const arbiter = playerById(game, r.arbiterId);
+  const limits = penaltyLimits(game);
+  const [note, setNote] = useState<number | null>(null);
+  const [pen, setPen] = useState<Record<string, number>>({});
+  const penaltyTotal = game.config.penalties.reduce((s, p) => s + (pen[p.id] ?? 0) * p.value, 0);
+  const gain = note === null ? null : computeGain(game.config, note, penaltyTotal);
+  const available = game.config.penalties.filter((p) => (limits[p.id] ?? 0) > 0);
+  const penaltyLabel = (id: string) => (id === 'preuve' ? t.verdict.penaltyProof : id);
+
+  return (
+    <main className="screen">
+      <TopBar title={t.verdict.title} onMenu={onMenu} />
+      <div className="scroll stack">
+        <div className="verdict-head">
+          <Avatar id={active.avatar} size={64} />
+          <div>
+            <h2>{t.verdict.question(active.name)}</h2>
+            <p className="muted small">{t.verdict.arbiterSays(arbiter.name)}</p>
+          </div>
+        </div>
+        <div className="notes" role="radiogroup" aria-label={t.verdict.question(active.name)}>
+          {game.config.verdictNotes.map((n, i) => (
+            <button key={n} role="radio" aria-checked={note === n} className={`note-card ${note === n ? 'on' : ''}`} onClick={() => setNote(n)}>
+              <span className="note-value">{t.verdictNotes[i]?.label ?? n}</span>
+              <span className="note-crit">{t.verdictNotes[i]?.criterion}</span>
+            </button>
+          ))}
+        </div>
+        <section className="card">
+          <h2>{t.verdict.penalties}</h2>
+          {available.length === 0 && <p className="muted small">{t.verdict.noPenaltyAvailable}</p>}
+          {available.map((p) => (
+            <div key={p.id} className="penalty-row">
+              <span className="penalty-chip">−{p.value}</span>
+              <span>{penaltyLabel(p.id)}</span>
+              <div className="stepper">
+                <button className="icon-btn" disabled={(pen[p.id] ?? 0) <= 0} onClick={() => setPen({ ...pen, [p.id]: (pen[p.id] ?? 0) - 1 })} aria-label="−">
+                  −
+                </button>
+                <span>{pen[p.id] ?? 0}</span>
+                <button className="icon-btn" disabled={(pen[p.id] ?? 0) >= limits[p.id]} onClick={() => setPen({ ...pen, [p.id]: (pen[p.id] ?? 0) + 1 })} aria-label="+">
+                  +
+                </button>
+              </div>
+            </div>
+          ))}
+        </section>
+      </div>
+      <div className="footer-actions">
+        <div className="net">
+          {t.verdict.net} : <strong>{gain === null ? '—' : `+${gain}`}</strong>
+        </div>
+        <Button disabled={note === null} onClick={() => note !== null && onSubmit(note, pen)}>
+          {t.verdict.confirm}
+        </Button>
+      </div>
+    </main>
+  );
+}

@@ -1,0 +1,1126 @@
+[
+  {
+    "id": "abs-001",
+    "theme": "absurde",
+    "texte": "Les loups-garous sont-ils plus puissants que les vampires ?",
+    "valide": true
+  },
+  {
+    "id": "abs-002",
+    "theme": "absurde",
+    "texte": "Un gorille pourrait-il battre 100 hommes à mains nues ?",
+    "valide": true
+  },
+  {
+    "id": "abs-003",
+    "theme": "absurde",
+    "texte": "Un ninja pourrait-il battre un chevalier médiéval ?",
+    "valide": true
+  },
+  {
+    "id": "abs-004",
+    "theme": "absurde",
+    "texte": "Les pirates sont-ils plus cool que les cow-boys ?",
+    "valide": true
+  },
+  {
+    "id": "abs-005",
+    "theme": "absurde",
+    "texte": "Batman pourrait-il battre Spider-Man sans préparation ?",
+    "valide": true
+  },
+  {
+    "id": "abs-006",
+    "theme": "absurde",
+    "texte": "Dormir avec des chaussettes est-il sous-coté ?",
+    "valide": true
+  },
+  {
+    "id": "abs-007",
+    "theme": "absurde",
+    "texte": "L'OM est-il un meilleur club que le PSG ?",
+    "valide": true
+  },
+  {
+    "id": "abs-008",
+    "theme": "absurde",
+    "texte": "Les gens qui applaudissent à l'atterrissage d'un avion ont-ils raison ?",
+    "valide": true
+  },
+  {
+    "id": "abs-009",
+    "theme": "absurde",
+    "texte": "Est-il normal d'aller aux toilettes des femmes quand on est un homme ?",
+    "valide": true
+  },
+  {
+    "id": "abs-010",
+    "theme": "absurde",
+    "texte": "Harry Potter est-il surcoté ?",
+    "valide": true
+  },
+  {
+    "id": "abs-011",
+    "theme": "absurde",
+    "texte": "Le rugby est-il meilleur que le football ?",
+    "valide": true
+  },
+  {
+    "id": "abs-012",
+    "theme": "absurde",
+    "texte": "La tartiflette est-elle meilleure que la raclette ?",
+    "valide": true
+  },
+  {
+    "id": "abs-013",
+    "theme": "absurde",
+    "texte": "Shrek est-il le meilleur dessin animé de tous les temps ?",
+    "valide": true
+  },
+  {
+    "id": "abs-014",
+    "theme": "absurde",
+    "texte": "À CONTRE-SENS est-il un jeu complètement nul ?",
+    "valide": true
+  },
+  {
+    "id": "abs-015",
+    "theme": "absurde",
+    "texte": "Les extraterrestes existent-ils ?",
+    "valide": true
+  },
+  {
+    "id": "abs-016",
+    "theme": "absurde",
+    "texte": "Survivre dans le desert ou en antartique ?",
+    "valide": false,
+    "note": "Question à choix (A ou B), pas compatible POUR / CONTRE en l’état"
+  },
+  {
+    "id": "abs-017",
+    "theme": "absurde",
+    "texte": "Superman est-il le super-héros le moins intéressant ?",
+    "valide": true
+  },
+  {
+    "id": "abs-018",
+    "theme": "absurde",
+    "texte": "Les méchants sont-ils généralement plus intéressants que les héros ?",
+    "valide": true
+  },
+  {
+    "id": "abs-019",
+    "theme": "absurde",
+    "texte": "Les Pokémon est le meilleur anime",
+    "valide": true
+  },
+  {
+    "id": "abs-020",
+    "theme": "absurde",
+    "texte": "Les dessins animés de notre enfance étaient-ils meilleurs que ceux d'aujourd'hui ?",
+    "valide": true
+  },
+  {
+    "id": "abs-021",
+    "theme": "absurde",
+    "texte": "La pétanque mérite-t-elle autant de reconnaissance que le tennis ?",
+    "valide": true
+  },
+  {
+    "id": "abs-022",
+    "theme": "absurde",
+    "texte": "La pizza à l'ananas mérite-t-elle sa mauvaise réputation ?",
+    "valide": true
+  },
+  {
+    "id": "abs-023",
+    "theme": "absurde",
+    "texte": "Le kebab est-il supérieur au burger ?",
+    "valide": true
+  },
+  {
+    "id": "abs-024",
+    "theme": "absurde",
+    "texte": "Les céréales doivent-elles être versées avant le lait ?",
+    "valide": true
+  },
+  {
+    "id": "abs-025",
+    "theme": "absurde",
+    "texte": "La douche le soir est mieux qu'une douche le matin",
+    "valide": true
+  },
+  {
+    "id": "abs-026",
+    "theme": "absurde",
+    "texte": "Le chat est le meilleur animal de compagnie",
+    "valide": true
+  },
+  {
+    "id": "abs-027",
+    "theme": "absurde",
+    "texte": "L'invisibilité est le meilleur super pouvoir",
+    "valide": true
+  },
+  {
+    "id": "abs-028",
+    "theme": "absurde",
+    "texte": "Messi est-il meilleur que Cristiano Ronaldo ?",
+    "valide": true
+  },
+  {
+    "id": "abs-029",
+    "theme": "absurde",
+    "texte": "McDonald's est-il meilleur que Burger King ?",
+    "valide": true
+  },
+  {
+    "id": "abs-030",
+    "theme": "absurde",
+    "texte": "Jack aurait-il pu survivre si Rose lui avait fait une place dans Titanic ?",
+    "valide": true
+  },
+  {
+    "id": "abs-031",
+    "theme": "absurde",
+    "texte": "Les gens qui courent des marathons le font-ils principalement pour pouvoir en parler ?",
+    "valide": true
+  },
+  {
+    "id": "abs-032",
+    "theme": "absurde",
+    "texte": "Être beau mais complètement idiot est-il préférable à être laid mais extrêmement intelligent ?",
+    "valide": true
+  },
+  {
+    "id": "abs-033",
+    "theme": "absurde",
+    "texte": "Harry potter est la meilleure saga de l'histoire",
+    "valide": true
+  },
+  {
+    "id": "abs-034",
+    "theme": "absurde",
+    "texte": "Paris est la plus belle ville du monde",
+    "valide": true
+  },
+  {
+    "id": "fut-001",
+    "theme": "futur",
+    "texte": "L'intelligence artificielle représente-t-elle une menace pour l'humanité ?",
+    "valide": true
+  },
+  {
+    "id": "fut-002",
+    "theme": "futur",
+    "texte": "Faut-il interdire à l'IA de remplacer des salariés uniquement pour réduire les coûts ?",
+    "valide": true
+  },
+  {
+    "id": "fut-003",
+    "theme": "futur",
+    "texte": "Une intelligence artificielle pourrait-elle mieux gouverner un pays qu'un humain ?",
+    "valide": true
+  },
+  {
+    "id": "fut-004",
+    "theme": "futur",
+    "texte": "Faut-il autoriser les élèves à utiliser ChatGPT pour leurs devoirs ?",
+    "valide": true
+  },
+  {
+    "id": "fut-005",
+    "theme": "futur",
+    "texte": "Une œuvre créée par une intelligence artificielle peut-elle être considérée comme de l'art ?",
+    "valide": true
+  },
+  {
+    "id": "fut-006",
+    "theme": "futur",
+    "texte": "Faut-il autoriser une IA à rendre des décisions de justice ?",
+    "valide": true
+  },
+  {
+    "id": "fut-007",
+    "theme": "futur",
+    "texte": "Les robots humanoïdes devraient-ils remplacer les humains dans les métiers pénibles ?",
+    "valide": true
+  },
+  {
+    "id": "fut-008",
+    "theme": "futur",
+    "texte": "Confierait-on mieux nos personnes âgées à des robots qu'à des humains débordés ?",
+    "valide": true
+  },
+  {
+    "id": "fut-009",
+    "theme": "futur",
+    "texte": "Faut-il supprimer l'anonymat sur Internet ?",
+    "valide": true
+  },
+  {
+    "id": "fut-010",
+    "theme": "futur",
+    "texte": "Faut-il interdire les vidéos truquées par IA, même lorsqu'elles sont humoristiques ?",
+    "valide": true
+  },
+  {
+    "id": "fut-011",
+    "theme": "futur",
+    "texte": "Une société sans argent liquide serait-elle préférable ?",
+    "valide": true
+  },
+  {
+    "id": "fut-012",
+    "theme": "futur",
+    "texte": "La reconnaissance faciale dans les lieux publics devrait-elle être généralisée ?",
+    "valide": true
+  },
+  {
+    "id": "fut-013",
+    "theme": "futur",
+    "texte": "Serais-tu prêt à sacrifier une partie de ta vie privée pour vivre dans une société plus sûre ?",
+    "valide": true
+  },
+  {
+    "id": "fut-014",
+    "theme": "futur",
+    "texte": "Faut-il autoriser la modification génétique des embryons pour prévenir certaines maladies graves ?",
+    "valide": true
+  },
+  {
+    "id": "fut-015",
+    "theme": "futur",
+    "texte": "Faut-il autoriser les implants cérébraux permettant d'améliorer les capacités intellectuelles ?",
+    "valide": true
+  },
+  {
+    "id": "fut-016",
+    "theme": "futur",
+    "texte": "Vivre jusqu'à 150 ans serait-il une bonne chose pour l'humanité ?",
+    "valide": true
+  },
+  {
+    "id": "fut-017",
+    "theme": "futur",
+    "texte": "Accepterais-tu de transférer ta conscience dans une machine pour devenir immortel ?",
+    "valide": true
+  },
+  {
+    "id": "fut-018",
+    "theme": "futur",
+    "texte": "Faut-il interdire la vente de voitures neuves à moteur thermique ?",
+    "valide": true
+  },
+  {
+    "id": "fut-019",
+    "theme": "futur",
+    "texte": "Les voitures autonomes devraient-elles remplacer les conducteurs humains ?",
+    "valide": true
+  },
+  {
+    "id": "fut-020",
+    "theme": "futur",
+    "texte": "Faut-il limiter le nombre de voyages en avion par personne et par an ?",
+    "valide": true
+  },
+  {
+    "id": "fut-021",
+    "theme": "futur",
+    "texte": "Faut-il rendre obligatoire un quota carbone individuel ?",
+    "valide": true
+  },
+  {
+    "id": "fut-022",
+    "theme": "futur",
+    "texte": "Le progrès technologique permettra-t-il de résoudre la crise climatique sans changer nos modes de vie ?",
+    "valide": true
+  },
+  {
+    "id": "fut-023",
+    "theme": "futur",
+    "texte": "Faut-il remplacer progressivement la viande traditionnelle par de la viande cultivée en laboratoire ?",
+    "valide": true
+  },
+  {
+    "id": "fut-024",
+    "theme": "futur",
+    "texte": "Faut-il utiliser la génétique pour faire renaître des espèces disparues ?",
+    "valide": true
+  },
+  {
+    "id": "fut-025",
+    "theme": "futur",
+    "texte": "Faut-il investir dans la colonisation de Mars alors que la Terre connaît de nombreuses crises ?",
+    "valide": true
+  },
+  {
+    "id": "fut-026",
+    "theme": "futur",
+    "texte": "Les entreprises privées devraient-elles avoir le droit d'exploiter les ressources spatiales ?",
+    "valide": true
+  },
+  {
+    "id": "fut-027",
+    "theme": "futur",
+    "texte": "L'humanité devrait-elle chercher activement à entrer en contact avec des extraterrestres ?",
+    "valide": true
+  },
+  {
+    "id": "fut-028",
+    "theme": "futur",
+    "texte": "Une société dans laquelle les humains n'auraient plus besoin de travailler serait-elle souhaitable ?",
+    "valide": true
+  },
+  {
+    "id": "fut-029",
+    "theme": "futur",
+    "texte": "Le progrès technologique rend-il réellement l'humanité meilleure ?",
+    "valide": true
+  },
+  {
+    "id": "fut-030",
+    "theme": "futur",
+    "texte": "Faut-il développer une technologie permettant d'effacer définitivement certains souvenirs ?",
+    "valide": true
+  },
+  {
+    "id": "fut-031",
+    "theme": "futur",
+    "texte": "Faut-il autoriser la recréation numérique de personnes décédées pour continuer à communiquer avec elles ?",
+    "valide": true
+  },
+  {
+    "id": "fut-032",
+    "theme": "futur",
+    "texte": "Faut-il rendre obligatoire l'utilisation de caméras individuelles par tous les policiers en intervention ?",
+    "valide": true
+  },
+  {
+    "id": "fut-033",
+    "theme": "futur",
+    "texte": "Faut-il développer la consommation d'insectes pour remplacer une partie de notre consommation de viande ?",
+    "valide": true
+  },
+  {
+    "id": "fut-034",
+    "theme": "futur",
+    "texte": "Faut-il interdire les publicités personnalisées à partir de nos données personnelles ?",
+    "valide": true
+  },
+  {
+    "id": "fut-035",
+    "theme": "futur",
+    "texte": "Faut-il autoriser la création de clones humains ?",
+    "valide": true
+  },
+  {
+    "id": "fut-036",
+    "theme": "futur",
+    "texte": "Faut-il remplacer les arbitres sportifs par l'intelligence artificielle ?",
+    "valide": true
+  },
+  {
+    "id": "pol-001",
+    "theme": "politique",
+    "texte": "Faut-il rendre le vote obligatoire ?",
+    "valide": true
+  },
+  {
+    "id": "pol-002",
+    "theme": "politique",
+    "texte": "Faut-il accorder le droit de vote dès 16 ans ?",
+    "valide": true
+  },
+  {
+    "id": "pol-003",
+    "theme": "politique",
+    "texte": "Faut-il instaurer un âge maximal pour être président de la République ?",
+    "valide": true
+  },
+  {
+    "id": "pol-004",
+    "theme": "politique",
+    "texte": "Les citoyens devraient-ils pouvoir révoquer un président en cours de mandat ?",
+    "valide": true
+  },
+  {
+    "id": "pol-005",
+    "theme": "politique",
+    "texte": "La prison doit-elle avant tout punir plutôt que réinsérer ?",
+    "valide": true
+  },
+  {
+    "id": "pol-006",
+    "theme": "politique",
+    "texte": "Faut-il imposer une expérience professionnelle en dehors de la politique pour devenir ministre ?",
+    "valide": true
+  },
+  {
+    "id": "pol-007",
+    "theme": "politique",
+    "texte": "Faut-il réduire le salaire des élus politiques ?",
+    "valide": true
+  },
+  {
+    "id": "pol-008",
+    "theme": "politique",
+    "texte": "Les anciens présidents devraient-ils perdre leurs avantages à vie ?",
+    "valide": true
+  },
+  {
+    "id": "pol-009",
+    "theme": "politique",
+    "texte": "Faut-il instaurer un impôt supplémentaire sur les grandes fortunes ?",
+    "valide": true
+  },
+  {
+    "id": "pol-010",
+    "theme": "politique",
+    "texte": "Faut-il supprimer les droits de succession ?",
+    "valide": true
+  },
+  {
+    "id": "pol-011",
+    "theme": "politique",
+    "texte": "Les produits de première nécessité devraient-ils être exonérés de TVA ?",
+    "valide": true
+  },
+  {
+    "id": "pol-012",
+    "theme": "politique",
+    "texte": "Faut-il instaurer un revenu universel ?",
+    "valide": true
+  },
+  {
+    "id": "pol-013",
+    "theme": "politique",
+    "texte": "Le capitalisme est-il le meilleur système économique ?",
+    "valide": true
+  },
+  {
+    "id": "pol-014",
+    "theme": "politique",
+    "texte": "Faut-il plafonner les très hauts salaires ?",
+    "valide": true
+  },
+  {
+    "id": "pol-015",
+    "theme": "politique",
+    "texte": "La croissance économique doit-elle rester une priorité nationale ?",
+    "valide": true
+  },
+  {
+    "id": "pol-016",
+    "theme": "politique",
+    "texte": "Faut-il réduire les services publics pour diminuer la dette nationale ?",
+    "valide": true
+  },
+  {
+    "id": "pol-017",
+    "theme": "politique",
+    "texte": "Faut-il instaurer la semaine de quatre jours sans réduction de salaire ?",
+    "valide": true
+  },
+  {
+    "id": "pol-018",
+    "theme": "politique",
+    "texte": "Faut-il augmenter le SMIC, même au risque de fragiliser certaines entreprises ?",
+    "valide": true
+  },
+  {
+    "id": "pol-019",
+    "theme": "politique",
+    "texte": "Faut-il limiter le droit de manifester pour préserver l'ordre public ?",
+    "valide": true
+  },
+  {
+    "id": "pol-020",
+    "theme": "politique",
+    "texte": "La retraite à 60 ans ?",
+    "valide": true
+  },
+  {
+    "id": "pol-021",
+    "theme": "politique",
+    "texte": "Faut-il généraliser l'encadrement des loyers ?",
+    "valide": true
+  },
+  {
+    "id": "pol-022",
+    "theme": "politique",
+    "texte": "Faut-il limiter le nombre de logements qu'une personne peut posséder ?",
+    "valide": true
+  },
+  {
+    "id": "pol-023",
+    "theme": "politique",
+    "texte": "Faut-il interdire les locations touristiques dans les villes où le logement manque ?",
+    "valide": true
+  },
+  {
+    "id": "pol-024",
+    "theme": "politique",
+    "texte": "La prison doit-elle avant tout punir plutôt que réinsérer ?",
+    "valide": false,
+    "note": "Doublon de pol-005"
+  },
+  {
+    "id": "pol-025",
+    "theme": "politique",
+    "texte": "Faut-il rendre les amendes proportionnelles aux revenus ?",
+    "valide": true
+  },
+  {
+    "id": "pol-026",
+    "theme": "politique",
+    "texte": "Faut-il légaliser la consommation de cannabis ?",
+    "valide": true
+  },
+  {
+    "id": "pol-027",
+    "theme": "politique",
+    "texte": "Faut-il rétablir le service militaire obligatoire ?",
+    "valide": true
+  },
+  {
+    "id": "pol-028",
+    "theme": "politique",
+    "texte": "Faut-il augmenter le budget militaire au détriment d'autres dépenses publiques ?",
+    "valide": true
+  },
+  {
+    "id": "pol-029",
+    "theme": "politique",
+    "texte": "L'Europe devrait-elle disposer de sa propre armée ?",
+    "valide": true
+  },
+  {
+    "id": "pol-030",
+    "theme": "politique",
+    "texte": "La France devrait-elle quitter l'Union européenne ?",
+    "valide": true
+  },
+  {
+    "id": "pol-031",
+    "theme": "politique",
+    "texte": "Faut-il taxer davantage les produits fabriqués à l'étranger ?",
+    "valide": true
+  },
+  {
+    "id": "pol-032",
+    "theme": "politique",
+    "texte": "Un pays doit-il intervenir militairement pour défendre la démocratie dans un autre pays ?",
+    "valide": true
+  },
+  {
+    "id": "pol-033",
+    "theme": "politique",
+    "texte": "Faut-il supprimer les allocations familiales pour les ménages les plus aisés ?",
+    "valide": true
+  },
+  {
+    "id": "pol-034",
+    "theme": "politique",
+    "texte": "Les entreprises devraient-elles être obligées de partager une partie de leurs bénéfices avec leurs salariés ?",
+    "valide": true
+  },
+  {
+    "id": "pol-035",
+    "theme": "politique",
+    "texte": "Faut-il rendre les transports en commun gratuits, quitte à augmenter les impôts ?",
+    "valide": true
+  },
+  {
+    "id": "pol-036",
+    "theme": "politique",
+    "texte": "Faut-il limiter le droit de grève dans les transports pendant les vacances scolaires ?",
+    "valide": true
+  },
+  {
+    "id": "pol-037",
+    "theme": "politique",
+    "texte": "Faut-il retirer le droit de vote aux personnes condamnées pour des crimes graves ?",
+    "valide": true
+  },
+  {
+    "id": "pol-038",
+    "theme": "politique",
+    "texte": "Les aides sociales devraient-elles être réservées en priorité aux personnes qui travaillent ou qui recherchent activement un emploi ?",
+    "valide": true
+  },
+  {
+    "id": "pol-039",
+    "theme": "politique",
+    "texte": "Faut-il rendre publics les salaires de tous les salariés d'une entreprise ?",
+    "valide": true
+  },
+  {
+    "id": "pol-040",
+    "theme": "politique",
+    "texte": "Les footballeurs professionnels sont-ils trop payés ?",
+    "valide": true
+  },
+  {
+    "id": "soc-001",
+    "theme": "societe",
+    "texte": "Peut-on aimer deux personnes en même temps ?",
+    "valide": true
+  },
+  {
+    "id": "soc-002",
+    "theme": "societe",
+    "texte": "Faut-il tout se dire dans un couple ?",
+    "valide": true
+  },
+  {
+    "id": "soc-003",
+    "theme": "societe",
+    "texte": "Peut-on rester ami avec son ex ?",
+    "valide": true
+  },
+  {
+    "id": "soc-004",
+    "theme": "societe",
+    "texte": "L'infidélité peut-elle être pardonnée ?",
+    "valide": true
+  },
+  {
+    "id": "soc-005",
+    "theme": "societe",
+    "texte": "Faut-il partager toutes les dépenses à 50/50 dans un couple ?",
+    "valide": true
+  },
+  {
+    "id": "soc-006",
+    "theme": "societe",
+    "texte": "Peut-on être ami avec quelqu'un dont on ne partage aucune valeur ?",
+    "valide": true
+  },
+  {
+    "id": "soc-007",
+    "theme": "societe",
+    "texte": "L'amitié entre un homme et une femme peut-elle être totalement platonique ?",
+    "valide": true
+  },
+  {
+    "id": "soc-008",
+    "theme": "societe",
+    "texte": "Les enfants ont-ils une dette envers leurs parents ?",
+    "valide": true
+  },
+  {
+    "id": "soc-009",
+    "theme": "societe",
+    "texte": "Faut-il avoir des enfants pour s'épanouir pleinement ?",
+    "valide": true
+  },
+  {
+    "id": "soc-010",
+    "theme": "societe",
+    "texte": "Les parents devraient-ils pouvoir géolocaliser leurs adolescents ?",
+    "valide": true
+  },
+  {
+    "id": "soc-011",
+    "theme": "societe",
+    "texte": "Les enfants devraient-ils être rémunérés pour leurs tâches ménagères ?",
+    "valide": true
+  },
+  {
+    "id": "soc-012",
+    "theme": "societe",
+    "texte": "Faut-il supprimer les devoirs à la maison ?",
+    "valide": true
+  },
+  {
+    "id": "soc-013",
+    "theme": "societe",
+    "texte": "Faut-il imposer l'uniforme à l'école ?",
+    "valide": true
+  },
+  {
+    "id": "soc-014",
+    "theme": "societe",
+    "texte": "Les notes à l'école font-elles plus de mal que de bien ?",
+    "valide": true
+  },
+  {
+    "id": "soc-015",
+    "theme": "societe",
+    "texte": "Faut-il interdire les téléphones à l'école ?",
+    "valide": true
+  },
+  {
+    "id": "soc-016",
+    "theme": "societe",
+    "texte": "L'école prépare-t-elle réellement à la vie adulte ?",
+    "valide": true
+  },
+  {
+    "id": "soc-017",
+    "theme": "societe",
+    "texte": "Les parents sont-ils devenus trop permissifs ?",
+    "valide": true
+  },
+  {
+    "id": "soc-018",
+    "theme": "societe",
+    "texte": "Était-il plus facile de réussir sa vie il y a 50 ans ?",
+    "valide": true
+  },
+  {
+    "id": "soc-019",
+    "theme": "societe",
+    "texte": "Les nouvelles générations sont-elles moins résistantes face aux difficultés ?",
+    "valide": true
+  },
+  {
+    "id": "soc-020",
+    "theme": "societe",
+    "texte": "Est-il acceptable de partir en vacances sans son conjoint ?",
+    "valide": true
+  },
+  {
+    "id": "soc-021",
+    "theme": "societe",
+    "texte": "Le télétravail améliore-t-il réellement la qualité de vie ?",
+    "valide": true
+  },
+  {
+    "id": "soc-022",
+    "theme": "societe",
+    "texte": "Faut-il privilégier sa carrière au détriment de sa vie personnelle ?",
+    "valide": true
+  },
+  {
+    "id": "soc-023",
+    "theme": "societe",
+    "texte": "Faut-il interdire les réseaux sociaux aux moins de 16 ans ?",
+    "valide": true
+  },
+  {
+    "id": "soc-024",
+    "theme": "societe",
+    "texte": "Les influenceurs exercent-ils un véritable métier ?",
+    "valide": true
+  },
+  {
+    "id": "soc-025",
+    "theme": "societe",
+    "texte": "Les applications de rencontre ont-elles détérioré les relations amoureuses ?",
+    "valide": true
+  },
+  {
+    "id": "soc-026",
+    "theme": "societe",
+    "texte": "Les parents devraient-ils s'interdire de publier des photos de leurs enfants ?",
+    "valide": true
+  },
+  {
+    "id": "soc-027",
+    "theme": "societe",
+    "texte": "L'argent fait-il le bonheur ?",
+    "valide": true
+  },
+  {
+    "id": "soc-028",
+    "theme": "societe",
+    "texte": "La réussite dépend-elle davantage du travail que de la chance ?",
+    "valide": true
+  },
+  {
+    "id": "soc-029",
+    "theme": "societe",
+    "texte": "Vivre à la campagne est-il préférable à vivre en ville ?",
+    "valide": true
+  },
+  {
+    "id": "soc-030",
+    "theme": "societe",
+    "texte": "Voyager est-il indispensable pour devenir plus ouvert d'esprit ?",
+    "valide": true
+  },
+  {
+    "id": "soc-031",
+    "theme": "societe",
+    "texte": "le permis de conduire est trop facile à obtenir ?",
+    "valide": true
+  },
+  {
+    "id": "soc-032",
+    "theme": "societe",
+    "texte": "Acheter d'occasion devrait-il devenir la norme ?",
+    "valide": true
+  },
+  {
+    "id": "soc-033",
+    "theme": "societe",
+    "texte": "Toutes les vérités sont-elles bonnes à dire ?",
+    "valide": true
+  },
+  {
+    "id": "soc-034",
+    "theme": "societe",
+    "texte": "Étions-nous plus heureux avant l'arrivée des smartphones ?",
+    "valide": true
+  },
+  {
+    "id": "soc-035",
+    "theme": "societe",
+    "texte": "Faut-il prévenir un ami si l'on découvre que son partenaire le trompe ?",
+    "valide": true
+  },
+  {
+    "id": "soc-036",
+    "theme": "societe",
+    "texte": "Est-il acceptable d'organiser un mariage auquel les enfants ne sont pas invités ?",
+    "valide": true
+  },
+  {
+    "id": "soc-037",
+    "theme": "societe",
+    "texte": "Est-il normal de demander à ses invités de participer financièrement au repas lorsqu'on les reçoit chez soi ?",
+    "valide": true
+  },
+  {
+    "id": "soc-038",
+    "theme": "societe",
+    "texte": "Est-il acceptable de consulter le téléphone de son partenaire en cas de suspicion d'infidélité ?",
+    "valide": true
+  },
+  {
+    "id": "soc-039",
+    "theme": "societe",
+    "texte": "Faut-il attendre d'être financièrement stable avant d'avoir des enfants ?",
+    "valide": true
+  },
+  {
+    "id": "soc-040",
+    "theme": "societe",
+    "texte": "Est-il acceptable de demander à son partenaire de ne plus fréquenter un ami ?",
+    "valide": true
+  },
+  {
+    "id": "tch-001",
+    "theme": "touchy",
+    "texte": "Faut-il légaliser l'euthanasie ?",
+    "valide": true
+  },
+  {
+    "id": "tch-002",
+    "theme": "touchy",
+    "texte": "Faut-il rétablir la peine de mort ?",
+    "valide": true
+  },
+  {
+    "id": "tch-003",
+    "theme": "touchy",
+    "texte": "Le droit à l'avortement devrait-il être garanti dans tous les pays ?",
+    "valide": true
+  },
+  {
+    "id": "tch-004",
+    "theme": "touchy",
+    "texte": "Faut-il autoriser la gestation pour autrui en France ?",
+    "valide": true
+  },
+  {
+    "id": "tch-005",
+    "theme": "touchy",
+    "texte": "Faut-il légaliser la prostitution ?",
+    "valide": true
+  },
+  {
+    "id": "tch-006",
+    "theme": "touchy",
+    "texte": "La religion a-t-elle encore une place dans la société moderne ?",
+    "valide": true
+  },
+  {
+    "id": "tch-007",
+    "theme": "touchy",
+    "texte": "La fin justifie-t-elle les moyens ?",
+    "valide": true
+  },
+  {
+    "id": "tch-008",
+    "theme": "touchy",
+    "texte": "Faut-il interdire les signes religieux dans l'ensemble des administrations publiques ?",
+    "valide": true
+  },
+  {
+    "id": "tch-009",
+    "theme": "touchy",
+    "texte": "La liberté d'expression doit-elle inclure le droit de blasphémer ?",
+    "valide": true
+  },
+  {
+    "id": "tch-010",
+    "theme": "touchy",
+    "texte": "Peut-on rire de tout ?",
+    "valide": true
+  },
+  {
+    "id": "tch-011",
+    "theme": "touchy",
+    "texte": "Peut-on dissocier l'artiste de ses actes ?",
+    "valide": true
+  },
+  {
+    "id": "tch-012",
+    "theme": "touchy",
+    "texte": "Faut-il boycotter les artistes dont les opinions nous dérangent ?",
+    "valide": true
+  },
+  {
+    "id": "tch-013",
+    "theme": "touchy",
+    "texte": "La cancel culture fait-elle plus de mal que de bien ?",
+    "valide": true
+  },
+  {
+    "id": "tch-014",
+    "theme": "touchy",
+    "texte": "Faut-il rendre publiques les identités des voleurs non arreté par la justice ?",
+    "valide": true
+  },
+  {
+    "id": "tch-015",
+    "theme": "touchy",
+    "texte": "Une personne ayant commis un meurtre mérite-t-elle une seconde chance ?",
+    "valide": true
+  },
+  {
+    "id": "tch-016",
+    "theme": "touchy",
+    "texte": "La vengeance peut-elle être moralement justifiée ?",
+    "valide": true
+  },
+  {
+    "id": "tch-017",
+    "theme": "touchy",
+    "texte": "doit-on sacrifier une vie pour en sauver plusieurs ?",
+    "valide": true
+  },
+  {
+    "id": "tch-018",
+    "theme": "touchy",
+    "texte": "Faut-il autoriser la désobéissance civile lorsque l'on considère une loi injuste ?",
+    "valide": true
+  },
+  {
+    "id": "tch-019",
+    "theme": "touchy",
+    "texte": "Faut-il interdire la corrida ?",
+    "valide": true
+  },
+  {
+    "id": "tch-020",
+    "theme": "touchy",
+    "texte": "Les zoos devraient-ils être interdits ?",
+    "valide": true
+  },
+  {
+    "id": "tch-021",
+    "theme": "touchy",
+    "texte": "Est-il moralement acceptable de manger des animaux ?",
+    "valide": true
+  },
+  {
+    "id": "tch-022",
+    "theme": "touchy",
+    "texte": "L'expérimentation animale est-elle acceptable pour faire progresser la médecine ?",
+    "valide": true
+  },
+  {
+    "id": "tch-023",
+    "theme": "touchy",
+    "texte": "Faut-il interdire la chasse de loisir ?",
+    "valide": true
+  },
+  {
+    "id": "tch-024",
+    "theme": "touchy",
+    "texte": "Le patriotisme est-il une valeur indispensable ?",
+    "valide": true
+  },
+  {
+    "id": "tch-025",
+    "theme": "touchy",
+    "texte": "Faut-il déboulonner les statues de personnages historiques ayant commis des actes condamnables ?",
+    "valide": true
+  },
+  {
+    "id": "tch-026",
+    "theme": "touchy",
+    "texte": "Les anciennes puissances coloniales devraient-elles verser des réparations financières ?",
+    "valide": true
+  },
+  {
+    "id": "tch-027",
+    "theme": "touchy",
+    "texte": "Faut-il imposer des quotas de parité dans toutes les instances dirigeantes ?",
+    "valide": true
+  },
+  {
+    "id": "tch-028",
+    "theme": "touchy",
+    "texte": "Une grande différence d'âge dans un couple d'adultes est-elle moralement problématique ?",
+    "valide": true
+  },
+  {
+    "id": "tch-029",
+    "theme": "touchy",
+    "texte": "Le mariage est-il une institution dépassée ?",
+    "valide": true
+  },
+  {
+    "id": "tch-030",
+    "theme": "touchy",
+    "texte": "Faut-il interdire l'accès aux sites pornographiques aux mineurs par une vérification obligatoire de l'âge ?",
+    "valide": true
+  },
+  {
+    "id": "tch-031",
+    "theme": "touchy",
+    "texte": "La pornographie a-t-elle globalement un impact négatif sur la société ?",
+    "valide": true
+  },
+  {
+    "id": "tch-032",
+    "theme": "touchy",
+    "texte": "Les personnes les plus riches ont-elles une obligation morale de partager leur fortune ?",
+    "valide": true
+  },
+  {
+    "id": "tch-033",
+    "theme": "touchy",
+    "texte": "Faut-il rendre obligatoire le don d'organes après la mort, sans possibilité de refus ?",
+    "valide": true
+  },
+  {
+    "id": "tch-034",
+    "theme": "touchy",
+    "texte": "La vaccination devrait-elle être obligatoire lors d'une grave épidémie ?",
+    "valide": true
+  },
+  {
+    "id": "tch-035",
+    "theme": "touchy",
+    "texte": "La désobéissance civile est-elle parfois un devoir citoyen ?",
+    "valide": true
+  },
+  {
+    "id": "tch-036",
+    "theme": "touchy",
+    "texte": "Un médecin devrait-il pouvoir refuser de pratiquer un acte médical légal pour des raisons de convictions personnelles ?",
+    "valide": true
+  },
+  {
+    "id": "tch-037",
+    "theme": "touchy",
+    "texte": "Une personne condamnée pour un crime devrait-elle pouvoir gagner de l'argent en racontant son histoire ?",
+    "valide": true
+  }
+]

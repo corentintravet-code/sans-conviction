@@ -1,0 +1,233 @@
+/**
+ * Tous les textes de l'interface. Pour traduire le jeu, copier ce fichier
+ * (ex. en.ts) en gardant les mêmes clés, puis changer l'import dans i18n/index.ts.
+ */
+import type { AvatarId, EffectId, ThemeId } from '../config/gameConfig';
+import type { EffectRefusal, HelpRefusal, SetupError } from '../engine/game';
+
+export const fr = {
+  appName: 'Sans Conviction',
+  tagline: 'Convaincs sans être convaincu.',
+
+  home: {
+    newGame: 'Nouvelle partie',
+    resume: 'Reprendre la partie',
+    resumeInfo: (round: number, leader: string) => `Manche ${round} · en tête : ${leader}`,
+    rules: 'Règles rapides',
+    settings: 'Réglages',
+    confirmErase: 'Une partie est en cours. La remplacer par une nouvelle ?',
+  },
+
+  common: {
+    back: 'Retour',
+    cancel: 'Annuler',
+    confirm: 'Confirmer',
+    close: 'Fermer',
+    next: 'Continuer',
+    yes: 'Oui',
+    no: 'Non',
+    points: (n: number) => `${n} pt${Math.abs(n) > 1 ? 's' : ''}`,
+    rank: (n: number) => (n === 1 ? '1er' : `${n}e`),
+    menu: 'Menu',
+    home: 'Accueil (partie sauvegardée)',
+  },
+
+  setup: {
+    title: 'Les joueurs',
+    subtitle: 'Entrez les prénoms dans l’ordre où vous êtes assis autour de la table.',
+    namePlaceholder: (i: number) => `Joueur ${i}`,
+    addPlayer: 'Ajouter un joueur',
+    remove: 'Retirer',
+    moveUp: 'Monter',
+    moveDown: 'Descendre',
+    chooseAvatar: 'Choisir un personnage',
+    firstPlayer: 'Qui commence ?',
+    firstPlayerHint: 'Le premier à avoir eu le droit de vote (le plus âgé).',
+    starts: 'Commence',
+    duration: 'Durée du débat',
+    seconds: (s: number) => `${s} s`,
+    themes: 'Familles de questions',
+    themeOff: 'désactivée',
+    start: 'Lancer la partie',
+    errors: {
+      tooFewPlayers: 'Il faut au moins 3 joueurs.',
+      tooManyPlayers: '6 joueurs maximum.',
+      emptyName: 'Chaque joueur doit avoir un prénom.',
+      duplicateName: 'Deux joueurs ont le même prénom.',
+      duplicateAvatar: 'Chaque joueur doit choisir un personnage différent.',
+      noTheme: 'Activez au moins une famille de questions.',
+      badFirstPlayer: 'Choisissez qui commence.',
+    } satisfies Record<SetupError, string>,
+  },
+
+  ranking: {
+    title: 'Classement',
+    initialTitle: 'Tout le monde part de zéro',
+    goal: (n: number) => `Premier à ${n} points`,
+    nextTurn: (name: string) => `Au tour de ${name}`,
+    startRound: 'Lancer la manche',
+    gained: (name: string, n: number) => (n > 0 ? `${name} gagne ${n} point${n > 1 ? 's' : ''} !` : `${name} ne marque pas cette fois.`),
+    tokens: 'Jetons',
+  },
+
+  duel: {
+    round: (n: number) => `Manche ${n}`,
+    active: 'Joueur actif',
+    opponent: 'Contradicteur',
+    arbiter: 'Arbitre',
+    drawing: 'Tirage du contradicteur…',
+    vs: 'VS',
+    reveal: 'Révéler le sujet',
+  },
+
+  reveal: {
+    theme: 'Thème',
+    subject: 'Le sujet',
+    spinning: 'Qui défend quoi ?',
+    defends: 'défend',
+    startDebate: 'Lancer le débat',
+    handTo: (name: string) => `Donnez le téléphone à l’arbitre : ${name}`,
+  },
+
+  debate: {
+    title: 'Débat',
+    pause: 'Pause',
+    resume: 'Reprendre',
+    paused: 'En pause',
+    timeUp: 'Temps écoulé !',
+    startsFirst: (name: string) => `${name} commence.`,
+    perturbation: 'Perturbation',
+    help: 'HELP',
+    toVerdict: 'Passer au verdict',
+    confirmVerdict: 'Terminer le débat et passer au verdict ?',
+    activeEffects: 'Effets joués',
+    endEffect: 'Terminer',
+    undo: 'Annuler',
+    ended: 'terminé',
+    helps: 'Appels à un ami',
+    helpBy: (helper: string) => `Aide de ${helper}`,
+    whoPlays: 'Qui joue la perturbation ?',
+    whichEffect: 'Quel effet ?',
+    tokensLeft: (n: number) => `${n} jeton${n > 1 ? 's' : ''}`,
+    helpTitle: (name: string) => `${name} appelle un ami`,
+    whoHelps: 'Qui vient en aide ?',
+    lastWord: 'Le dernier mot',
+    arbiterHint: 'L’arbitre gère la parole et saisit les actions annoncées à voix haute.',
+  },
+
+  verdict: {
+    title: 'Verdict',
+    question: (name: string) => `Combien de points pour ${name} ?`,
+    arbiterSays: (name: string) => `${name}, à toi de juger la prestation.`,
+    penalties: 'Pénalités',
+    penaltyProof: 'PREUVE ! non fournie',
+    net: 'Gain de la manche',
+    confirm: 'Valider le verdict',
+    noPenaltyAvailable: 'Aucune pénalité possible cette manche.',
+  },
+
+  victory: {
+    title: 'Victoire !',
+    winner: (name: string) => `${name} remporte la partie`,
+    finalRanking: 'Classement final',
+    replay: 'Rejouer avec les mêmes joueurs',
+    newGame: 'Nouvelle partie',
+    home: 'Accueil',
+    rounds: (n: number) => `${n} manche${n > 1 ? 's' : ''} jouée${n > 1 ? 's' : ''}`,
+  },
+
+  settings: {
+    title: 'Réglages',
+    sound: 'Effets sonores',
+    reducedMotion: 'Réduire les animations',
+    eraseGame: 'Effacer la partie en cours',
+    confirmErase: 'Effacer définitivement la partie en cours ?',
+    erased: 'Partie effacée.',
+    about: 'Prototype V1 · données enregistrées uniquement sur ce téléphone.',
+  },
+
+  positions: { POUR: 'POUR', CONTRE: 'CONTRE' },
+
+  themes: {
+    societe: 'Société & vie quotidienne',
+    politique: 'Politique & économie',
+    futur: 'Futur & progrès',
+    touchy: 'Sujets touchy',
+    absurde: 'Absurdes & duels marrants',
+  } satisfies Record<ThemeId, string>,
+
+  effects: {
+    preuve: { name: 'PREUVE !', rule: 'Donner un exemple concret et vérifiable. À défaut, l’arbitre applique −1 point.' },
+    porteParole: { name: 'PORTE-PAROLE', rule: 'Le joueur actif ne parle plus ; les autres désignent un porte-parole qui défend sa position.' },
+    sansTonArgument: { name: 'SANS TON ARGUMENT', rule: 'Le joueur actif abandonne son argument principal et poursuit autrement.' },
+    tousContre1: { name: 'TOUS CONTRE 1', rule: 'Chaque participant non arbitre peut formuler une objection courte. Pas de HELP pendant cet effet.' },
+    dernierMot: { name: 'LE DERNIER MOT', rule: '30 secondes pour convaincre, puis la parole passe à l’adversaire, sans retour.' },
+  } satisfies Record<EffectId, { name: string; rule: string }>,
+
+  effectRefusals: {
+    notDebate: 'Seulement pendant le débat.',
+    isActive: 'Le joueur actif ne peut pas se perturber.',
+    isArbiter: 'L’arbitre ne joue pas de perturbation.',
+    noToken: 'Plus de jeton Perturbation.',
+    alreadyActive: 'Déjà joué cette manche.',
+    unknownPlayer: 'Joueur inconnu.',
+  } satisfies Record<EffectRefusal, string>,
+
+  helpRefusals: {
+    notDebate: 'Seulement pendant le débat.',
+    tooFewPlayers: 'HELP disponible à partir de 4 joueurs.',
+    noToken: 'Plus de jeton HELP.',
+    blockedByEffect: 'Pas de HELP pendant « Tous contre 1 ».',
+    badHelper: 'Ce joueur ne peut pas aider.',
+    roundLimit: 'Limite de HELP atteinte pour cette manche.',
+  } satisfies Record<HelpRefusal, string>,
+
+  verdictNotes: [
+    { label: '0', criterion: 'Défense insuffisante ou hors sujet.' },
+    { label: '+1', criterion: 'Position défendue, mais peu de réponses aux objections.' },
+    { label: '+2', criterion: 'Arguments clairs et réponses pertinentes.' },
+    { label: '+3', criterion: 'Arguments solides, écoute et nuance : arbitre convaincu.' },
+  ],
+
+  avatars: {
+    logicien: { name: 'Le Logicien', desc: 'Analyse, structure et argumente.' },
+    diplomate: { name: 'Le Diplomate', desc: 'Écoute, nuance et cherche le compromis.' },
+    provocateur: { name: 'Le Provocateur', desc: 'Bouscule les idées et sort de la zone de confort.' },
+    sceptique: { name: 'Le Sceptique', desc: 'Questionne, vérifie et demande des preuves.' },
+    reveur: { name: 'Le Rêveur', desc: 'Imagine, explore des possibilités et voit plus loin.' },
+    avocat: { name: 'L’Avocat du diable', desc: 'Défend l’inattendu et renverse les évidences.' },
+  } satisfies Record<AvatarId, { name: string; desc: string }>,
+
+  rules: {
+    title: 'Règles rapides',
+    sections: [
+      {
+        h: 'Le but',
+        p: 'Être le premier à atteindre 15 points. Chaque manche, un joueur défend une position tirée au hasard — POUR ou CONTRE — peu importe ce qu’il pense vraiment.',
+      },
+      {
+        h: 'Une manche',
+        p: 'Le téléphone tire un contradicteur et un arbitre parmi les autres joueurs, puis un sujet et les positions. Le joueur actif ouvre le débat ; le contradicteur défend la position opposée. Tout se joue à l’oral.',
+      },
+      {
+        h: 'Le verdict',
+        p: 'À la fin du chrono, l’arbitre donne 0 à 3 points au joueur actif. Seul le joueur actif marque des points.',
+      },
+      {
+        h: 'Perturbations',
+        p: 'Chaque joueur a 2 jetons pour toute la partie. Ceux qui ne sont ni joueur actif ni arbitre peuvent en jouer contre le joueur actif : PREUVE !, PORTE-PAROLE, SANS TON ARGUMENT, TOUS CONTRE 1, LE DERNIER MOT. Annoncez-la à voix haute ; l’arbitre la saisit.',
+      },
+      {
+        h: 'HELP',
+        p: 'À partir de 4 joueurs, le joueur actif peut appeler un ami (ni l’adversaire, ni l’arbitre) à l’aide. 2 jetons par joueur. Interdit pendant « Tous contre 1 ».',
+      },
+      {
+        h: 'Fin de partie',
+        p: 'Dès qu’un joueur atteint 15 points, la partie s’arrête : il gagne, sans finir le tour de table.',
+      },
+    ],
+    neutral: 'L’application organise le jeu ; elle ne juge jamais une opinion.',
+  },
+};
+
+export type Strings = typeof fr;
