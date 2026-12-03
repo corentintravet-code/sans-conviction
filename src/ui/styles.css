@@ -1198,3 +1198,13 @@ p {
   background: rgba(255, 210, 31, 0.15);
   color: #ffd21f;
 }
+.impartial {
+  font-size: 0.82rem;
+  font-style: italic;
+  text-align: center;
+  color: #ffe27a;
+  background: rgba(255, 210, 31, 0.08);
+  border: 1px dashed rgba(255, 210, 31, 0.35);
+  border-radius: 12px;
+  padding: 8px 10px;
+}

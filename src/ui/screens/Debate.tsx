@@ -73,6 +73,7 @@ export function DebateScreen({ game, dispatch, onMenu }: { game: GameState; disp
         <p className="muted small center">
           {r.effects.length === 0 && r.helps.length === 0 ? t.debate.startsFirst(active.name) + ' ' : ''}⚖️ {arbiter.name} — {t.debate.arbiterHint}
         </p>
+        <p className="impartial">⚖️ {t.impartial}</p>
 
         {(r.effects.length > 0 || r.helps.length > 0) && (
           <section className="card">

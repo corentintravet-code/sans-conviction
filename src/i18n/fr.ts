@@ -63,6 +63,9 @@ export const fr = {
     } satisfies Record<SetupError, string>,
   },
 
+  /** Rappel d'impartialité affiché à l'arbitre pendant le débat et le verdict. */
+  impartial: 'Arbitre : juge la prestation, pas l’opinion. Oublie tes convictions et ton classement.',
+
   ranking: {
     title: 'Classement',
     initialTitle: 'Tout le monde part de zéro',

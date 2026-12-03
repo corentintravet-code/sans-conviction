@@ -32,6 +32,7 @@ function UltimateVerdict({ game, onFinal, onMenu }: { game: GameState; onFinal: 
       <div className="scroll stack">
         <h2 className="center">{t.verdict.ultimateQuestion}</h2>
         <p className="muted small center">{t.verdict.ultimateHint(arbiter.name)}</p>
+        <p className="impartial">⚖️ {t.impartial}</p>
         <div className="final-pick" role="radiogroup" aria-label={t.verdict.ultimateQuestion}>
           {finalists.map((p) => (
             <button key={p.id} role="radio" aria-checked={pick === p.id} className={`note-card ${pick === p.id ? 'on' : ''}`} onClick={() => setPick(p.id)}>
@@ -76,6 +77,7 @@ function NormalVerdict({ game, onSubmit, onMenu }: { game: GameState; onSubmit: 
             <p className="muted small">{t.verdict.arbiterSays(arbiter.name)}</p>
           </div>
         </div>
+        <p className="impartial">⚖️ {t.impartial}</p>
         <div className="notes" role="radiogroup" aria-label={t.verdict.question(active.name)}>
           {game.config.verdictNotes.map((n, i) => (
             <button key={n} role="radio" aria-checked={note === n} className={`note-card ${note === n ? 'on' : ''}`} onClick={() => setNote(n)}>
