@@ -76,7 +76,7 @@ export function RankingScreen({ game, onBegin, onMenu }: { game: GameState; onBe
     <main className="screen">
       <TopBar title={initial ? t.ranking.initialTitle : t.ranking.title} onMenu={onMenu} right={<span className="pill">{t.ranking.goal(goal)}</span>} />
       <div className="scroll stack">
-        {last && <p className={`gain-banner ${last.gain > 0 ? 'pos' : ''}`}>{t.ranking.gained(playerById(game, last.activeId).name, last.gain)}</p>}
+        {last && <p className={`gain-banner ${last.gain > 0 ? 'pos' : last.gain < 0 ? 'neg' : ''}`}>{t.ranking.gained(playerById(game, last.activeId).name, last.gain)}</p>}
         {u && !lastDuel && <p className="final-banner">🏆 {t.ranking.ultimateIntro(names(u.contenders), t.themes[u.theme])}</p>}
         {u && lastDuel && <p className="final-banner">🏆 {t.ranking.ultimateNext(playerById(game, lastDuel.winnerId).name, playerById(game, u.contenders[1]).name)}</p>}
         {!u && reacher && <p className="final-banner">🔔 {t.ranking.finalLap(reacher.name, goal, finalLapThreshold(game))}</p>}

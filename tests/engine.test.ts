@@ -163,8 +163,25 @@ describe('verdict et score', () => {
     expect(once.players.reduce((s, p) => s + p.score, 0)).toBe(3);
   });
 
-  it('gain net = max(0, note − pénalités) ; PREUVE ! seulement si joué', () => {
-    expect(computeGain(DEFAULT_CONFIG, 1, 2)).toBe(0);
+  it('les pénalités retirent des points, sans descendre sous 0', () => {
+    expect(computeGain(DEFAULT_CONFIG, 0, 1)).toBe(-1);
+    const play = (score: number, note: number) => {
+      const g0 = createGame(setup(4), 8, 0);
+      const g = { ...g0, players: g0.players.map((p, i) => (i === 0 ? { ...p, score } : p)) };
+      const duel = toDuel(g);
+      const r = duel.round!;
+      const by = duel.players.find((p) => p.id !== r.activeId && p.id !== r.arbiterId)!.id;
+      const v = run(startDebate(run(duel, { type: 'PLAY_EFFECT', by, effect: 'preuve', now: 0 })), { type: 'END_DEBATE', now: 1 });
+      return run(v, { type: 'SUBMIT_VERDICT', note, penalties: { preuve: 1 } });
+    };
+    expect(play(5, 0).players[0].score).toBe(4);
+    expect(play(5, 0).lastResult!.gain).toBe(-1);
+    expect(play(0, 0).players[0].score).toBe(0);
+    expect(play(0, 0).lastResult!.gain).toBe(0);
+    expect(play(5, 2).players[0].score).toBe(6);
+  });
+
+  it('gain net = note − pénalités ; PREUVE ! seulement si joué', () => {
     expect(computeGain(DEFAULT_CONFIG, 3, 1)).toBe(2);
     const duel = toDuel(createGame(setup(4), 8, 0));
     const r = duel.round!;

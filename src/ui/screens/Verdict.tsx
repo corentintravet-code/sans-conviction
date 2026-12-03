@@ -59,7 +59,9 @@ function NormalVerdict({ game, onSubmit, onMenu }: { game: GameState; onSubmit: 
   const [note, setNote] = useState<number | null>(null);
   const [pen, setPen] = useState<Record<string, number>>({});
   const penaltyTotal = game.config.penalties.reduce((s, p) => s + (pen[p.id] ?? 0) * p.value, 0);
-  const gain = note === null ? null : computeGain(game.config, note, penaltyTotal);
+  const before = active.score;
+  const gain = note === null ? null : Math.max(game.config.minScore, before + computeGain(game.config, note, penaltyTotal)) - before;
+  const floored = note !== null && before + computeGain(game.config, note, penaltyTotal) < game.config.minScore;
   const available = game.config.penalties.filter((p) => (limits[p.id] ?? 0) > 0);
   const penaltyLabel = (id: string) => (id === 'preuve' ? t.verdict.penaltyProof : id);
 
@@ -104,7 +106,9 @@ function NormalVerdict({ game, onSubmit, onMenu }: { game: GameState; onSubmit: 
       </div>
       <div className="footer-actions">
         <div className="net">
-          {t.verdict.net} : <strong>{gain === null ? '—' : `+${gain}`}</strong>
+          {t.verdict.net} : <strong>{gain === null ? '—' : gain > 0 ? `+${gain}` : `${gain}`}</strong>
+          {gain !== null && <span className="muted small"> ({active.score} → {active.score + gain} pts)</span>}
+          {floored && <div className="muted small">{t.verdict.floor(game.config.minScore)}</div>}
         </div>
         <Button disabled={note === null} onClick={() => note !== null && onSubmit(note, pen)}>
           {t.verdict.confirm}

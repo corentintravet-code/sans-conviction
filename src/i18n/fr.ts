@@ -69,7 +69,8 @@ export const fr = {
     goal: (n: number) => `Premier à ${n} points`,
     nextTurn: (name: string) => `Au tour de ${name}`,
     startRound: 'Lancer la manche',
-    gained: (name: string, n: number) => (n > 0 ? `${name} gagne ${n} point${n > 1 ? 's' : ''} !` : `${name} ne marque pas cette fois.`),
+    gained: (name: string, n: number) =>
+      n > 0 ? `${name} gagne ${n} point${n > 1 ? 's' : ''} !` : n < 0 ? `${name} perd ${-n} point${n < -1 ? 's' : ''} !` : `${name} ne marque pas cette fois.`,
     tokens: 'Jetons',
     finalLap: (name: string, goal: number, min: number) =>
       `Dernier tour ! ${name} a atteint ${goal} points. On finit le tour de table : seuls les joueurs à ${min} points ou plus jouent encore.`,
@@ -133,7 +134,8 @@ export const fr = {
     arbiterSays: (name: string) => `${name}, à toi de juger la prestation.`,
     penalties: 'Pénalités',
     penaltyProof: 'PREUVE ! non fournie',
-    net: 'Gain de la manche',
+    net: 'Résultat de la manche',
+    floor: (n: number) => `Le score ne descend pas sous ${n}.`,
     confirm: 'Valider le verdict',
     noPenaltyAvailable: 'Aucune pénalité possible cette manche.',
     ultimateQuestion: 'Qui a le plus convaincu ?',

@@ -57,6 +57,8 @@ export interface GameConfig {
   verdictNotes: number[];
   /** Gain net = max(0, note − pénalités) si false. */
   allowNegativeGain: boolean;
+  /** Score plancher : les pénalités ne font jamais descendre un joueur en dessous. */
+  minScore: number;
   /** Comment choisir la famille : uniforme parmi les familles actives qui ont encore des questions. */
   themeDraw: 'uniform' | 'weightedByRemaining';
   /** Quand toutes les questions actives sont épuisées : on remet le paquet à zéro. */
@@ -84,7 +86,8 @@ export const DEFAULT_CONFIG: GameConfig = {
   helpTokens: 2,
   helpMinPlayers: 4,
   verdictNotes: [0, 1, 2, 3],
-  allowNegativeGain: false,
+  allowNegativeGain: true,
+  minScore: 0,
   themeDraw: 'uniform',
   recycleWhenExhausted: true,
   allowSameEffectTwicePerRound: false,

@@ -546,6 +546,10 @@ p {
   background: rgba(255, 255, 255, 0.06);
   animation: pop 0.5s ease;
 }
+.gain-banner.neg {
+  background: rgba(255, 90, 90, 0.18);
+  color: #ff9b9b;
+}
 .gain-banner.pos {
   background: linear-gradient(135deg, rgba(255, 61, 139, 0.25), rgba(139, 92, 255, 0.25));
 }

@@ -70,7 +70,7 @@ Garder les `id` existants (ils servent à ne pas répéter un sujet dans une par
 - `allowSameEffectTwicePerRound` : un même effet de perturbation deux fois dans une manche.
 - `maxHelpPerRound` : limite de HELP par manche.
 - `penalties` : seule la pénalité −1 de PREUVE ! est chiffrée pour la V1.
-- `allowNegativeGain` : gain net = max(0, note − pénalités) par défaut.
+- `allowNegativeGain` / `minScore` : les pénalités peuvent retirer des points déjà acquis (gain = note − pénalités), sans que le score descende sous `minScore` (0).
 - `finishTableRound` : finir le tour de table quand un joueur atteint l'objectif (sinon victoire immédiate).
 - `finalRule` : manche ultime entre tous les joueurs ayant atteint l'objectif (`allQualified`) ou seulement entre ex æquo en tête (`tieOnly`).
 - `effects[].minPlayers` : PORTE-PAROLE et TOUS CONTRE 1 à partir de 4 joueurs.

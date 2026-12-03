@@ -423,7 +423,9 @@ export function reduce(state: GameState, action: Action, questions: Question[]):
         penalty += count * def.value;
       }
       const r = state.round;
-      const gain = computeGain(state.config, action.note, penalty);
+      // Les pénalités peuvent retirer des points déjà acquis, sans descendre sous le score plancher.
+      const before = playerById(state, r.activeId).score;
+      const gain = Math.max(state.config.minScore, before + computeGain(state.config, action.note, penalty)) - before;
       const players = state.players.map((p) => (p.id === r.activeId ? { ...p, score: p.score + gain } : p));
       const scoreAfter = playerById({ ...state, players }, r.activeId).score;
       const result: RoundResult = {
