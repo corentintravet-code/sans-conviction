@@ -4,7 +4,7 @@
 
 Jeu de débat entre amis, de 3 à 6 joueurs réunis dans la même pièce, sur **un seul téléphone**.
 À chaque manche, le hasard attribue les positions POUR et CONTRE ; un arbitre humain juge la prestation
-du joueur actif (0 à 3 points). Objectif : 7, 10, 15 ou 20 points (15 par défaut).
+du joueur actif (0 à 3 points). Objectif : 7, 10, 15 ou 20 points (7 par défaut), débat de 90 s par défaut.
 Quand un joueur l'atteint, on finit le tour de table ; si plusieurs joueurs ont atteint l'objectif,
 une manche ultime en duel les départage.
 

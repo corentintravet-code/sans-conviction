@@ -75,13 +75,13 @@ export interface GameConfig {
 
 export const DEFAULT_CONFIG: GameConfig = {
   winScoreOptions: [7, 10, 15, 20],
-  defaultWinScore: 15,
+  defaultWinScore: 7,
   finishTableRound: true,
   finalRule: 'allQualified',
   minPlayers: 3,
   maxPlayers: 6,
   debateDurations: [90, 120, 180],
-  defaultDebateSec: 120,
+  defaultDebateSec: 90,
   perturbationTokens: 2,
   helpTokens: 2,
   helpMinPlayers: 4,
