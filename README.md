@@ -93,3 +93,15 @@ Garder les `id` existants (ils servent à ne pas répéter un sujet dans une par
   Avec 3 finalistes ou plus, le vainqueur d'un duel affronte le finaliste suivant. Pas de perturbation ni de HELP.
 - Avatars : dessins provisoires en SVG, à remplacer par les illustrations définitives.
 - Les icônes PNG se régénèrent depuis `public/icons/icon.svg` avec `npm run icons` (nécessite Playwright).
+
+## Appli iPhone et Android (Capacitor)
+
+Le même code est emballé en applis natives avec [Capacitor](https://capacitorjs.com) (identifiant `fr.centconvictions.app`).
+
+- `npm run build:app` : construit le jeu et le copie dans les projets `android/` et `ios/`.
+- Android : ouvrir `android/` dans Android Studio (ou un service comme Codemagic) pour produire le fichier `.aab` à envoyer sur Google Play.
+- iPhone : ouvrir `ios/App/App.xcodeproj` dans Xcode (Mac obligatoire, ou Codemagic) pour envoyer sur App Store Connect. L'appli est déclarée pour iPhone uniquement, en portrait.
+- Icônes et écran de démarrage : sources dans `assets/`, régénérées avec `npx @capacitor/assets generate`.
+- Achat intégré « Version complète » : produit non consommable `version_complete` à créer à l'identique dans App Store Connect et la Play Console (`src/purchase/purchase.ts`). La version web garde un interrupteur de test dans les Réglages.
+- Pages publiques demandées par les stores : `public/confidentialite.html` et `public/aide.html` (générées par `python3 scripts/make-pages.py <e-mail de contact>`).
+- Captures d'écran des stores (1320 × 2868) : `store/captures/`.

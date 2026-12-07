@@ -6,6 +6,7 @@ import { randomSeed } from '../engine/rng';
 import type { Action, GameSetup, GameState } from '../engine/types';
 import { t } from '../i18n';
 import { setSoundEnabled, sfx } from '../audio/sound';
+import { initPurchases } from '../purchase/purchase';
 import { clearGame, loadGame, loadPrefs, saveGame, savePrefs, type Prefs } from '../storage/persist';
 import { Button, Sheet } from './components/common';
 import { DebateScreen } from './screens/Debate';
@@ -48,6 +49,9 @@ export function App() {
     savePrefs(prefs);
     document.documentElement.classList.toggle('reduce-motion', reduced);
   }, [prefs, reduced]);
+
+  // Achat « Version complète » (appli des stores uniquement) : débloque dès qu'il est constaté.
+  useEffect(() => initPurchases(() => setPrefs((p) => (p.fullVersion ? p : { ...p, fullVersion: true }))), []);
 
   // Sauvegarde après chaque action.
   useEffect(() => {

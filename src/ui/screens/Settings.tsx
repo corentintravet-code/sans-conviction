@@ -1,5 +1,7 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { HELP_URL, PRIVACY_URL } from '../../config/site';
 import { t } from '../../i18n';
+import { buyFullVersion, purchasesSupported, restorePurchases, subscribePurchase, type PurchaseState } from '../../purchase/purchase';
 import type { Prefs } from '../../storage/persist';
 import { Button, Confirm, TopBar } from '../components/common';
 
@@ -17,21 +19,33 @@ export function Settings({ prefs, onChange, hasGame, onErase, onBack }: { prefs:
           <span>{t.settings.reducedMotion}</span>
           <input type="checkbox" checked={prefs.reducedMotion} onChange={(e) => onChange({ ...prefs, reducedMotion: e.target.checked })} />
         </label>
-        <label className="toggle card">
-          <span>
-            {t.settings.fullVersion}
-            <small className="muted small" style={{ display: 'block', fontWeight: 400 }}>
-              {t.settings.fullVersionHint}
-            </small>
-          </span>
-          <input type="checkbox" checked={prefs.fullVersion} onChange={(e) => onChange({ ...prefs, fullVersion: e.target.checked })} />
-        </label>
+        {purchasesSupported() ? (
+          <FullVersionCard owned={prefs.fullVersion} />
+        ) : (
+          <label className="toggle card">
+            <span>
+              {t.settings.fullVersionTest}
+              <small className="muted small" style={{ display: 'block', fontWeight: 400 }}>
+                {t.settings.fullVersionTestHint}
+              </small>
+            </span>
+            <input type="checkbox" checked={prefs.fullVersion} onChange={(e) => onChange({ ...prefs, fullVersion: e.target.checked })} />
+          </label>
+        )}
         {hasGame && (
           <Button variant="danger" onClick={() => setConfirm(true)}>
             {t.settings.eraseGame}
           </Button>
         )}
-        <p className="muted center">{t.settings.about}</p>
+        <nav className="links center">
+          <a href={HELP_URL} target="_blank" rel="noopener">
+            {t.settings.help}
+          </a>
+          <a href={PRIVACY_URL} target="_blank" rel="noopener">
+            {t.settings.privacy}
+          </a>
+        </nav>
+        <p className="muted center small">{t.settings.about}</p>
       </div>
       <div className="footer-actions">
         <Button onClick={onBack}>{t.common.back}</Button>
@@ -47,5 +61,31 @@ export function Settings({ prefs, onChange, hasGame, onErase, onBack }: { prefs:
         />
       )}
     </main>
+  );
+}
+
+/** Achat de la version complète dans l'appli des stores. */
+function FullVersionCard({ owned }: { owned: boolean }) {
+  const [p, setP] = useState<PurchaseState | null>(null);
+  useEffect(() => subscribePurchase(setP), []);
+  if (owned)
+    return (
+      <section className="card">
+        <h2>✓ {t.settings.fullOwned}</h2>
+        <p className="muted small">{t.settings.fullPitch}</p>
+      </section>
+    );
+  return (
+    <section className="card stack">
+      <h2>{t.settings.fullTitle}</h2>
+      <p className="muted small">{t.settings.fullPitch}</p>
+      <Button disabled={!p?.ready || p.busy} onClick={() => buyFullVersion()}>
+        {p?.busy ? t.settings.fullBusy : t.settings.fullBuy(p?.price ?? t.settings.fullDefaultPrice)}
+      </Button>
+      <Button variant="ghost" disabled={p?.busy} onClick={() => restorePurchases()}>
+        {t.settings.restore}
+      </Button>
+      {p?.error && <p className="error small">{t.settings.purchaseErrors[p.error]}</p>}
+    </section>
   );
 }

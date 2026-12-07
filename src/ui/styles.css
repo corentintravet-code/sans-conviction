@@ -1244,3 +1244,15 @@ p {
   border-radius: 12px;
   padding: 8px 10px;
 }
+
+.links {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.links a {
+  color: var(--muted);
+  font-size: 0.85rem;
+  text-decoration: underline;
+}
