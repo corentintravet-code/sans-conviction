@@ -159,7 +159,6 @@ export function Setup({ initial, fullVersion, onStart, onBack }: { initial: Game
                     <span className="theme-dot" />
                     <span className={on ? '' : 'muted'}>
                       {t.themes[th.id]}
-                      {!canToggle(th.optional) && <span className="lock"> 🔒</span>}
                       {!on && <em> · {t.setup.themeOff}</em>}
                       <small className="theme-hint">{t.themeHints[th.id]}</small>
                     </span>
@@ -174,7 +173,7 @@ export function Setup({ initial, fullVersion, onStart, onBack }: { initial: Game
               );
             })}
           </ul>
-          {!fullVersion && cfg.freeVersionOptionalOnly && <p className="muted small">🔒 {t.setup.lockedHint}</p>}
+          {!fullVersion && cfg.freeVersionOptionalOnly && <p className="muted small">{t.setup.lockedHint}</p>}
         </section>
       </div>
       <div className="footer-actions">

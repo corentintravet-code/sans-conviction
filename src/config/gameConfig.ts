@@ -79,7 +79,7 @@ export interface GameConfig {
 }
 
 export const DEFAULT_CONFIG: GameConfig = {
-  winScoreOptions: [5, 7, 10, 15, 20],
+  winScoreOptions: [5, 7],
   defaultWinScore: 7,
   finishTableRound: true,
   finalRule: 'allQualified',
