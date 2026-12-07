@@ -117,12 +117,12 @@ export const DEFAULT_CONFIG: GameConfig = {
 };
 
 export const AVATAR_COLORS: Record<AvatarId, string> = {
-  logicien: '#2bb8ff',
-  diplomate: '#ffd21f',
-  provocateur: '#ff2f9a',
-  sceptique: '#9b4dff',
-  reveur: '#59e02b',
-  avocat: '#ff7a1a',
+  logicien: '#b6f23a',
+  diplomate: '#9b5cff',
+  provocateur: '#ff7a1a',
+  sceptique: '#2fd8ee',
+  reveur: '#ff4fa3',
+  avocat: '#7676ff',
 };
 
 export function themeColor(config: GameConfig, id: ThemeId): string {

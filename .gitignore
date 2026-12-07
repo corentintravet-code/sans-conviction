@@ -4,3 +4,9 @@ dev-dist
 *.log
 .DS_Store
 coverage
+
+# Fichiers générés par tsc -b
+*.tsbuildinfo
+src/**/*.js
+tests/**/*.js
+vite.config.js
