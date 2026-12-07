@@ -1122,5 +1122,11 @@
     "theme": "touchy",
     "texte": "Une personne condamnée pour un crime devrait-elle pouvoir gagner de l'argent en racontant son histoire ?",
     "valide": true
+  },
+  {
+    "id": "soc-041",
+    "theme": "societe",
+    "texte": "Faut-il travailler uniquement pour gagner sa vie ?",
+    "valide": true
   }
 ]
