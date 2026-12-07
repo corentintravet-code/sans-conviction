@@ -82,7 +82,10 @@ function NormalVerdict({ game, onSubmit, onMenu }: { game: GameState; onSubmit: 
           {game.config.verdictNotes.map((n, i) => (
             <button key={n} role="radio" aria-checked={note === n} className={`note-card ${note === n ? 'on' : ''}`} onClick={() => setNote(n)}>
               <span className="note-value">{t.verdictNotes[i]?.label ?? n}</span>
-              <span className="note-crit">{t.verdictNotes[i]?.criterion}</span>
+              <span className="note-text">
+                <strong>{t.verdictNotes[i]?.title}</strong>
+                <span className="note-crit">{t.verdictNotes[i]?.criterion}</span>
+              </span>
             </button>
           ))}
         </div>

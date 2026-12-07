@@ -6,7 +6,7 @@
 
 Jeu de débat entre amis, de 3 à 6 joueurs réunis dans la même pièce, sur **un seul téléphone**.
 À chaque manche, le hasard attribue les positions POUR et CONTRE ; un arbitre humain juge la prestation
-du joueur actif (0 à 3 points). Objectif : 7, 10, 15 ou 20 points (7 par défaut), débat de 90 s par défaut.
+du joueur actif (0, 1 ou 2 points). Objectif : 5, 7, 10, 15 ou 20 points (7 par défaut), débat de 90 s par défaut.
 Quand un joueur l'atteint, on finit le tour de table ; si plusieurs joueurs ont atteint l'objectif,
 une manche ultime en duel les départage.
 
@@ -71,6 +71,7 @@ Garder les `id` existants (ils servent à ne pas répéter un sujet dans une par
 - `themeDraw` : famille tirée uniformément (`uniform`) ou question tirée parmi toutes (`weightedByRemaining`).
 - `allowSameEffectTwicePerRound` : un même effet de perturbation deux fois dans une manche.
 - `maxHelpPerRound` : limite de HELP par manche.
+- `freeVersionOptionalOnly` : en version gratuite, seules les familles « optional » (Morale & tabous) se désactivent ; la version complète (payante, interrupteur de test dans Réglages en attendant l'achat intégré) permet de choisir toutes les familles.
 - `penalties` : seule la pénalité −1 de PREUVE ! est chiffrée pour la V1.
 - `allowNegativeGain` / `minScore` : les pénalités peuvent retirer des points déjà acquis (gain = note − pénalités), sans que le score descende sous `minScore` (0).
 - `finishTableRound` : finir le tour de table quand un joueur atteint l'objectif (sinon victoire immédiate).
@@ -87,7 +88,7 @@ Garder les `id` existants (ils servent à ne pas répéter un sujet dans une par
 - Les perturbations s'annoncent après le tirage du duel, avant la révélation du sujet (jamais pendant le débat) ;
   l'arbitre les saisit et peut annuler une erreur (jeton rendu) tant que le sujet n'est pas révélé.
   Pendant le débat, il peut terminer « Tous contre 1 ». Le minuteur du « Dernier mot » démarre avec le débat.
-- Dernier tour : seuls jouent les joueurs qui peuvent encore atteindre l'objectif (à 3 points ou moins).
+- Dernier tour : seuls jouent les joueurs qui peuvent encore atteindre l'objectif (à 2 points ou moins, la note maximale étant de 2).
 - Manche ultime : thème tiré au sort, duel POUR/CONTRE entre finalistes, l'arbitre désigne le vainqueur.
   Avec 3 finalistes ou plus, le vainqueur d'un duel affronte le finaliste suivant. Pas de perturbation ni de HELP.
 - Avatars : dessins provisoires en SVG, à remplacer par les illustrations définitives.

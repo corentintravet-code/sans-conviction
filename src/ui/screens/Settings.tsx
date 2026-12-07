@@ -17,6 +17,15 @@ export function Settings({ prefs, onChange, hasGame, onErase, onBack }: { prefs:
           <span>{t.settings.reducedMotion}</span>
           <input type="checkbox" checked={prefs.reducedMotion} onChange={(e) => onChange({ ...prefs, reducedMotion: e.target.checked })} />
         </label>
+        <label className="toggle card">
+          <span>
+            {t.settings.fullVersion}
+            <small className="muted small" style={{ display: 'block', fontWeight: 400 }}>
+              {t.settings.fullVersionHint}
+            </small>
+          </span>
+          <input type="checkbox" checked={prefs.fullVersion} onChange={(e) => onChange({ ...prefs, fullVersion: e.target.checked })} />
+        </label>
         {hasGame && (
           <Button variant="danger" onClick={() => setConfirm(true)}>
             {t.settings.eraseGame}

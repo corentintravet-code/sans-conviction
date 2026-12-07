@@ -59,6 +59,11 @@ export interface GameConfig {
   allowNegativeGain: boolean;
   /** Score plancher : les pénalités ne font jamais descendre un joueur en dessous. */
   minScore: number;
+  /**
+   * Version gratuite : seules les familles « optional » peuvent être désactivées.
+   * Version complète (payante) : le groupe choisit librement ses familles.
+   */
+  freeVersionOptionalOnly: boolean;
   /** Comment choisir la famille : uniforme parmi les familles actives qui ont encore des questions. */
   themeDraw: 'uniform' | 'weightedByRemaining';
   /** Quand toutes les questions actives sont épuisées : on remet le paquet à zéro. */
@@ -74,7 +79,7 @@ export interface GameConfig {
 }
 
 export const DEFAULT_CONFIG: GameConfig = {
-  winScoreOptions: [7, 10, 15, 20],
+  winScoreOptions: [5, 7, 10, 15, 20],
   defaultWinScore: 7,
   finishTableRound: true,
   finalRule: 'allQualified',
@@ -85,9 +90,10 @@ export const DEFAULT_CONFIG: GameConfig = {
   perturbationTokens: 2,
   helpTokens: 2,
   helpMinPlayers: 4,
-  verdictNotes: [0, 1, 2, 3],
+  verdictNotes: [0, 1, 2],
   allowNegativeGain: true,
   minScore: 0,
+  freeVersionOptionalOnly: true,
   themeDraw: 'uniform',
   recycleWhenExhausted: true,
   allowSameEffectTwicePerRound: false,

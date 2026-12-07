@@ -145,7 +145,7 @@ describe('sujets', () => {
 });
 
 describe('verdict et score', () => {
-  for (const note of [0, 1, 2, 3]) {
+  for (const note of [0, 1, 2]) {
     it(`ajoute ${note} point(s) au seul joueur actif`, () => {
       const g = createGame(setup(4), 5, 0);
       const activeId = g.players[g.turnIndex].id;
@@ -154,13 +154,13 @@ describe('verdict et score', () => {
     });
   }
 
-  it('refuse une note hors 0–3 et la double validation', () => {
+  it('refuse une note hors 0–2 et la double validation', () => {
     const d = run(toDebate(createGame(setup(3), 5, 0)), { type: 'END_DEBATE', now: 2000 });
-    expect(run(d, { type: 'SUBMIT_VERDICT', note: 4, penalties: {} })).toBe(d);
-    const once = run(d, { type: 'SUBMIT_VERDICT', note: 3, penalties: {} });
-    const twice = run(once, { type: 'SUBMIT_VERDICT', note: 3, penalties: {} });
+    expect(run(d, { type: 'SUBMIT_VERDICT', note: 3, penalties: {} })).toBe(d);
+    const once = run(d, { type: 'SUBMIT_VERDICT', note: 2, penalties: {} });
+    const twice = run(once, { type: 'SUBMIT_VERDICT', note: 2, penalties: {} });
     expect(twice).toBe(once);
-    expect(once.players.reduce((s, p) => s + p.score, 0)).toBe(3);
+    expect(once.players.reduce((s, p) => s + p.score, 0)).toBe(2);
   });
 
   it('les pénalités retirent des points, sans descendre sous 0', () => {
@@ -182,18 +182,18 @@ describe('verdict et score', () => {
   });
 
   it('gain net = note − pénalités ; PREUVE ! seulement si joué', () => {
-    expect(computeGain(DEFAULT_CONFIG, 3, 1)).toBe(2);
+    expect(computeGain(DEFAULT_CONFIG, 2, 1)).toBe(1);
     const duel = toDuel(createGame(setup(4), 8, 0));
     const r = duel.round!;
     const other = duel.players.find((p) => p.id !== r.activeId && p.id !== r.arbiterId)!;
     const end = { type: 'END_DEBATE', now: 3000 } as const;
     // Pas de PREUVE ! jouée : pénalité refusée.
     const noProof = run(startDebate(duel), end);
-    expect(run(noProof, { type: 'SUBMIT_VERDICT', note: 3, penalties: { preuve: 1 } })).toBe(noProof);
+    expect(run(noProof, { type: 'SUBMIT_VERDICT', note: 2, penalties: { preuve: 1 } })).toBe(noProof);
     const d = run(startDebate(run(duel, { type: 'PLAY_EFFECT', by: other.id, effect: 'preuve', now: 1500 })), end);
-    const res = run(d, { type: 'SUBMIT_VERDICT', note: 3, penalties: { preuve: 1 } });
-    expect(res.lastResult!.gain).toBe(2);
-    expect(run(d, { type: 'SUBMIT_VERDICT', note: 3, penalties: { preuve: 2 } })).toBe(d);
+    const res = run(d, { type: 'SUBMIT_VERDICT', note: 2, penalties: { preuve: 1 } });
+    expect(res.lastResult!.gain).toBe(1);
+    expect(run(d, { type: 'SUBMIT_VERDICT', note: 2, penalties: { preuve: 2 } })).toBe(d);
   });
 });
 
@@ -215,9 +215,9 @@ function withScores(g: GameState, scores: number[], turnIndex = 0): GameState {
 
 describe('fin de partie', () => {
   it('victoire si un seul joueur atteint l’objectif à la fin du tour de table', () => {
-    // J1 commence le tour ; J1 atteint 15, J2 (11) ne peut plus l'atteindre, J3 (12) joue encore.
-    let g = withScores(createGame(setup(3), 21, 0), [13, 11, 12]);
-    g = playRound(g, 3);
+    // J1 commence le tour ; J1 atteint 16, J2 (12) ne peut plus l'atteindre (+2 max), J3 (13) joue encore.
+    let g = withScores(createGame(setup(3), 21, 0), [14, 12, 13]);
+    g = playRound(g, 2);
     expect(g.phase).toBe('ranking');
     expect(g.finalLap).toBe(true);
     expect(g.players[g.turnIndex].name).toBe('J3'); // J2 sauté
@@ -248,6 +248,16 @@ describe('fin de partie', () => {
     expect(after.finalLap).toBe(false);
   });
 
+  it('dernier tour à partir de « objectif − 2 » (note maximale de 2)', () => {
+    // Objectif 5 : J1 atteint 5 ; J2 (3) peut encore l'atteindre, J3 (2) non.
+    let g = withScores(createGame(setup(3, { winScore: 5 }), 4, 0), [3, 3, 2]);
+    g = playRound(g, 2);
+    expect(g.finalLap).toBe(true);
+    expect(g.players[g.turnIndex].name).toBe('J2');
+    g = playRound(g, 0);
+    expect(g.phase).toBe('victory');
+  });
+
   it('respecte l’objectif choisi (7 points)', () => {
     let g = withScores(createGame(setup(3, { winScore: 7 }), 1, 0), [5, 0, 0]);
     g = playRound(g, 2);
@@ -255,9 +265,9 @@ describe('fin de partie', () => {
   });
 
   it('deux joueurs à l’objectif : manche ultime sur un thème, l’arbitre désigne le vainqueur', () => {
-    let g = withScores(createGame(setup(4), 33, 0), [13, 12, 2, 1]);
-    g = playRound(g, 3); // J1 à 16
-    g = playRound(g, 3); // J2 à 15 ; J3 et J4 sont sautés
+    let g = withScores(createGame(setup(4), 33, 0), [14, 13, 2, 1]);
+    g = playRound(g, 2); // J1 à 16
+    g = playRound(g, 2); // J2 à 15 ; J3 et J4 sont sautés
     expect(g.phase).toBe('ranking');
     expect(g.ultimate).not.toBeNull();
     const [a, b] = g.ultimate!.contenders;
@@ -271,7 +281,7 @@ describe('fin de partie', () => {
     // Pas de perturbation ni de HELP en manche ultime.
     expect(checkEffect(d, d.players[2].id, 'preuve')).toBe('ultimate');
     const v = run(startDebate(d), { type: 'END_DEBATE', now: 5000 });
-    expect(run(v, { type: 'SUBMIT_VERDICT', note: 3, penalties: {} })).toBe(v);
+    expect(run(v, { type: 'SUBMIT_VERDICT', note: 2, penalties: {} })).toBe(v);
     expect(run(v, { type: 'SUBMIT_FINAL', winnerId: v.players[3].id })).toBe(v);
     const end = run(v, { type: 'SUBMIT_FINAL', winnerId: b });
     expect(end.phase).toBe('victory');
@@ -303,9 +313,9 @@ describe('fin de partie', () => {
 
   it('règle « ex æquo seulement » : le meilleur score gagne sans manche ultime', () => {
     const cfg = { ...DEFAULT_CONFIG, finalRule: 'tieOnly' as const };
-    let g = withScores(createGame(setup(3), 2, 0, cfg), [13, 12, 0]);
-    g = playRound(g, 3); // 16
-    g = playRound(g, 3); // 15
+    let g = withScores(createGame(setup(3), 2, 0, cfg), [14, 13, 0]);
+    g = playRound(g, 2); // 16
+    g = playRound(g, 2); // 15
     expect(g.phase).toBe('victory');
     expect(g.winnerId).toBe(g.players[0].id);
   });

@@ -88,7 +88,7 @@ export function App() {
         onBack={() => setView('home')}
       />
     );
-  else if (view === 'setup') content = <Setup initial={setupSeed} onStart={startGame} onBack={() => setView('home')} />;
+  else if (view === 'setup') content = <Setup initial={setupSeed} fullVersion={prefs.fullVersion} onStart={startGame} onBack={() => setView('home')} />;
   else if (view === 'game' && game) {
     switch (game.phase) {
       case 'ranking':

@@ -45,11 +45,13 @@ export const fr = {
     firstPlayerHint: 'Le premier à avoir eu le droit de vote (le plus âgé).',
     starts: 'Commence',
     duration: 'Durée du débat',
-    winScore: 'Objectif de points',
-    winScoreValue: (n: number) => `${n} pts`,
+    winScore: 'Objectif de points (premier arrivé à…)',
+    winScoreValue: (n: number) => `${n}`,
     seconds: (s: number) => `${s} s`,
     themes: 'Familles de questions',
     themeOff: 'désactivée',
+    locked: 'Version complète',
+    lockedHint: 'Choisir ses familles de questions est réservé à la version complète.',
     start: 'Lancer la partie',
     errors: {
       tooFewPlayers: 'Il faut au moins 3 joueurs.',
@@ -161,6 +163,8 @@ export const fr = {
     title: 'Réglages',
     sound: 'Effets sonores',
     reducedMotion: 'Réduire les animations',
+    fullVersion: 'Version complète (test)',
+    fullVersionHint: 'En attendant l’achat dans les stores : débloque le choix des familles de questions.',
     eraseGame: 'Effacer la partie en cours',
     confirmErase: 'Effacer définitivement la partie en cours ?',
     erased: 'Partie effacée.',
@@ -170,11 +174,20 @@ export const fr = {
   positions: { POUR: 'POUR', CONTRE: 'CONTRE' },
 
   themes: {
-    societe: 'Société & vie quotidienne',
-    politique: 'Politique & économie',
-    futur: 'Futur & progrès',
-    touchy: 'Sujets touchy',
-    absurde: 'Absurdes & duels marrants',
+    societe: 'Vie quotidienne',
+    politique: 'Politique & société',
+    futur: 'Tech & futur',
+    touchy: 'Morale & tabous',
+    absurde: 'Débats absurdes',
+  } satisfies Record<ThemeId, string>,
+
+  /** Une ligne d'exemples par famille, pour comprendre ce qu'elle contient. */
+  themeHints: {
+    societe: 'Couple, amitié, famille, école, travail, réseaux sociaux',
+    politique: 'Vote, impôts, salaires, justice, armée, Europe',
+    futur: 'Intelligence artificielle, robots, génétique, espace, climat',
+    touchy: 'Vie et mort, religion, liberté d’expression, animaux, éthique',
+    absurde: 'Duels de héros, nourriture, sport, films et culture pop',
   } satisfies Record<ThemeId, string>,
 
   effects: {
@@ -207,10 +220,9 @@ export const fr = {
   } satisfies Record<HelpRefusal, string>,
 
   verdictNotes: [
-    { label: '0', criterion: 'Défense insuffisante ou hors sujet.' },
-    { label: '+1', criterion: 'Position défendue, mais peu de réponses aux objections.' },
-    { label: '+2', criterion: 'Arguments clairs et réponses pertinentes.' },
-    { label: '+3', criterion: 'Arguments solides, écoute et nuance : arbitre convaincu.' },
+    { label: '0', title: 'Pas convaincant', criterion: 'Mauvaise argumentation, hors sujet ou pas de réponse aux questions.' },
+    { label: '+1', title: 'Bancal', criterion: 'Position défendue, mais arguments fragiles et réponses incomplètes.' },
+    { label: '+2', title: 'Sujet maîtrisé', criterion: 'Bonne argumentation et réponses pertinentes aux questions.' },
   ],
 
   avatars: {
@@ -227,7 +239,7 @@ export const fr = {
     sections: [
       {
         h: 'Le but',
-        p: 'Atteindre l’objectif de points (7, 10, 15 ou 20, choisi en début de partie). Chaque manche, un joueur défend une position tirée au hasard — POUR ou CONTRE — peu importe ce qu’il pense vraiment.',
+        p: 'Atteindre l’objectif de points (5, 7, 10, 15 ou 20, choisi en début de partie). Chaque manche, un joueur défend une position tirée au hasard — POUR ou CONTRE — peu importe ce qu’il pense vraiment.',
       },
       {
         h: 'Une manche',
@@ -235,7 +247,7 @@ export const fr = {
       },
       {
         h: 'Le verdict',
-        p: 'À la fin du chrono, l’arbitre donne 0 à 3 points au joueur actif. Seul le joueur actif marque des points.',
+        p: 'À la fin du chrono, l’arbitre donne 0, 1 ou 2 points au joueur actif. Seul le joueur actif marque des points.',
       },
       {
         h: 'Perturbations',
@@ -247,7 +259,7 @@ export const fr = {
       },
       {
         h: 'Fin de partie',
-        p: 'Quand un joueur atteint l’objectif, on finit le tour de table par équité : seuls jouent encore ceux qui peuvent l’atteindre (à 3 points ou moins de l’objectif). Un seul joueur à l’objectif : il gagne. Deux ou plus : manche ultime, en duel sur un thème tiré au sort ; l’arbitre désigne le vainqueur.',
+        p: 'Quand un joueur atteint l’objectif, on finit le tour de table par équité : seuls jouent encore ceux qui peuvent l’atteindre (à 2 points ou moins de l’objectif). Un seul joueur à l’objectif : il gagne. Deux ou plus : manche ultime, en duel sur un thème tiré au sort ; l’arbitre désigne le vainqueur.',
       },
     ],
     neutral: 'L’application organise le jeu ; elle ne juge jamais une opinion.',

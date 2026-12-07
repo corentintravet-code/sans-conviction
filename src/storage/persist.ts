@@ -6,9 +6,11 @@ const PREFS_KEY = 'sans-conviction:reglages';
 export interface Prefs {
   sound: boolean;
   reducedMotion: boolean;
+  /** Version complète débloquée (en attendant l'achat intégré des stores). */
+  fullVersion: boolean;
 }
 
-export const DEFAULT_PREFS: Prefs = { sound: true, reducedMotion: false };
+export const DEFAULT_PREFS: Prefs = { sound: true, reducedMotion: false, fullVersion: false };
 
 /** Stockage minimal (localStorage dans le navigateur, injectable pour les tests). */
 export interface KV {
