@@ -1,21 +1,28 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#1d1548"/>
-      <stop offset="1" stop-color="#0b1022"/>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1d1548"/><stop offset="1" stop-color="#0b1022"/>
     </linearGradient>
-    <linearGradient id="a" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#2bb8ff"/>
-      <stop offset="1" stop-color="#8b5cff"/>
-    </linearGradient>
-    <linearGradient id="b" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#ff2f9a"/>
-      <stop offset="1" stop-color="#ff7a1a"/>
-    </linearGradient>
+    <radialGradient id="o" cx="36%" cy="30%" r="70%"><stop offset="0" stop-color="#fff" stop-opacity=".6"/><stop offset=".3" stop-color="#ff7a1a"/><stop offset="1" stop-color="#d9560a"/></radialGradient>
+    <radialGradient id="c" cx="36%" cy="30%" r="70%"><stop offset="0" stop-color="#fff" stop-opacity=".6"/><stop offset=".3" stop-color="#2fd8ee"/><stop offset="1" stop-color="#0f9fb8"/></radialGradient>
   </defs>
-  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
-  <path d="M86 140 h200 a40 40 0 0 1 40 40 v86 a40 40 0 0 1 -40 40 h-110 l-56 46 v-46 h-34 a40 40 0 0 1 -40 -40 v-86 a40 40 0 0 1 40 -40z" fill="url(#a)"/>
-  <path d="M426 230 h-160 a40 40 0 0 0 -40 40 v76 a40 40 0 0 0 40 40 h90 l56 46 v-46 h14 a40 40 0 0 0 40 -40 v-76 a40 40 0 0 0 -40 -40z" fill="url(#b)"/>
-  <text x="186" y="252" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="84" fill="#0b1022" text-anchor="middle" letter-spacing="-4">100</text>
-  <text x="326" y="350" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="96" fill="#0b1022" text-anchor="middle">C</text>
+  <rect width="512" height="512" fill="#150f36"/>
+  <g transform="translate(36 120) scale(2.6)">
+    <ellipse cx="50" cy="89" rx="27" ry="5.5" fill="#ff7a1a"/>
+    <path d="M42 54 Q41 74 29 88 Q50 93 71 88 Q59 74 58 54 Z" fill="#e8650f"/>
+    <circle cx="50" cy="36" r="22" fill="url(#o)"/>
+    <path d="M52 26 L63 31" stroke="#1b1030" stroke-width="3.5" stroke-linecap="round"/>
+    <circle cx="59" cy="36" r="3" fill="#1b1030"/>
+    <path d="M52 44 Q60 48 68 42" stroke="#1b1030" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(476 120) scale(-2.6 2.6)">
+    <ellipse cx="50" cy="89" rx="27" ry="5.5" fill="#2fd8ee"/>
+    <path d="M42 54 Q41 74 29 88 Q50 93 71 88 Q59 74 58 54 Z" fill="#17b8d0"/>
+    <circle cx="50" cy="36" r="22" fill="url(#c)"/>
+    <path d="M52 27 Q58 23 64 27" stroke="#1b1030" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+    <path d="M54 36 H63" stroke="#1b1030" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M54 46 H62" stroke="#1b1030" stroke-width="3.5" stroke-linecap="round"/>
+  </g>
+  <path d="M272 70 L222 176 H262 L236 262 L300 148 H258 Z" fill="#ffd21f"/>
+  <text x="256" y="476" font-family="Arial Black, DejaVu Sans, sans-serif" font-weight="900" font-size="72" fill="#fff" text-anchor="middle" letter-spacing="-2">100</text>
 </svg>
