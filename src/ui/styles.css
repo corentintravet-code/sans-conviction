@@ -256,15 +256,16 @@ p {
   text-transform: uppercase;
 }
 .logo span:first-child {
-  font-size: 0.55em;
-  letter-spacing: 0.3em;
-  color: var(--muted);
-}
-.logo span:last-child {
+  font-size: 1.7em;
+  letter-spacing: -0.04em;
   background: linear-gradient(90deg, #2bb8ff, #ff2f9a 45%, #ffd21f);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+}
+.logo span:last-child {
+  font-size: 0.8em;
+  letter-spacing: 0.04em;
 }
 .tagline {
   color: var(--muted);

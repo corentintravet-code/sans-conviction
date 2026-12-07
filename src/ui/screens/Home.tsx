@@ -21,8 +21,8 @@ export function Home({ saved, onNew, onResume, onRules, onSettings }: { saved: G
         ))}
       </div>
       <h1 className="logo">
-        <span>Sans</span>
-        <span>Conviction</span>
+        <span>100</span>
+        <span>Convictions</span>
       </h1>
       <p className="tagline">{t.tagline}</p>
       <div className="stack home-actions">

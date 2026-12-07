@@ -16,6 +16,6 @@
   <rect width="512" height="512" rx="112" fill="url(#bg)"/>
   <path d="M86 140 h200 a40 40 0 0 1 40 40 v86 a40 40 0 0 1 -40 40 h-110 l-56 46 v-46 h-34 a40 40 0 0 1 -40 -40 v-86 a40 40 0 0 1 40 -40z" fill="url(#a)"/>
   <path d="M426 230 h-160 a40 40 0 0 0 -40 40 v76 a40 40 0 0 0 40 40 h90 l56 46 v-46 h14 a40 40 0 0 0 40 -40 v-76 a40 40 0 0 0 -40 -40z" fill="url(#b)"/>
-  <text x="186" y="248" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="96" fill="#0b1022" text-anchor="middle">S</text>
+  <text x="186" y="252" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="84" fill="#0b1022" text-anchor="middle" letter-spacing="-4">100</text>
   <text x="326" y="350" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="96" fill="#0b1022" text-anchor="middle">C</text>
 </svg>

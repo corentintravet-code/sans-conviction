@@ -6,7 +6,7 @@ import type { AvatarId, EffectId, ThemeId } from '../config/gameConfig';
 import type { EffectRefusal, HelpRefusal, SetupError } from '../engine/game';
 
 export const fr = {
-  appName: 'Sans Conviction',
+  appName: '100 Convictions',
   tagline: 'Convaincs sans être convaincu.',
 
   home: {

@@ -1,4 +1,6 @@
-# Sans Conviction
+# 100 Convictions
+
+*(anciens noms de travail : À Contre-Sens, Sans Conviction)*
 
 > Convaincs sans être convaincu.
 

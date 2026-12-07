@@ -13,8 +13,8 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['icons/*.png', 'icons/*.svg'],
       manifest: {
-        name: 'Sans Conviction',
-        short_name: 'Sans Conviction',
+        name: '100 Convictions',
+        short_name: '100 Convictions',
         description: 'Convaincs sans être convaincu. Jeu de débat entre amis, sur un seul téléphone.',
         lang: 'fr',
         start_url: base,
