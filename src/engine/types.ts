@@ -97,6 +97,8 @@ export interface GameState {
   /** Un joueur a atteint l'objectif : on finit le tour de table. */
   finalLap: boolean;
   ultimate: Ultimate | null;
+  /** Arbitre unique : il arbitre toutes les manches et ne joue pas. */
+  fixedArbiterId?: string | null;
   phase: Phase;
   round: Round | null;
   usedQuestionIds: string[];
@@ -118,6 +120,8 @@ export interface GameSetup {
   winScore: number;
   debateSec: number;
   enabledThemes: ThemeId[];
+  /** Option « arbitre unique » : index du joueur qui arbitre toute la partie. */
+  fixedArbiterIndex?: number | null;
 }
 
 export type Action =

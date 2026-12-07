@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { playerById, rankOf } from '../../engine/game';
+import { competitors, playerById, rankOf } from '../../engine/game';
 import type { Action, GameState } from '../../engine/types';
 import { PerturbationPanel } from '../components/Perturbations';
 import { t } from '../../i18n';
@@ -14,7 +14,7 @@ export function DuelScreen({ game, reduced, dispatch, onMenu }: { game: GameStat
   const active = playerById(game, r.activeId);
   const opponent = playerById(game, r.opponentId);
   const arbiter = playerById(game, r.arbiterId);
-  const others = game.players.filter((p) => p.id !== active.id);
+  const others = competitors(game).filter((p) => p.id !== active.id);
   // En manche ultime, les finalistes sont connus : pas de tirage du contradicteur.
   const [step, setStep] = useState(reduced || ultimate ? 2 : 0); // 0 tirage, 1 VS, 2 arbitre
   const [spin, setSpin] = useState(0);
@@ -47,7 +47,7 @@ export function DuelScreen({ game, reduced, dispatch, onMenu }: { game: GameStat
             <Avatar id={active.avatar} size={110} />
             <strong>{active.name}</strong>
             <small>
-              {t.common.points(active.score)} · {t.common.rank(rankOf(game.players, active.id))}
+              {t.common.points(active.score)} · {t.common.rank(rankOf(competitors(game), active.id))}
             </small>
           </div>
           <div className={`vs ${step >= 1 ? 'bang' : ''}`}>{t.duel.vs}</div>

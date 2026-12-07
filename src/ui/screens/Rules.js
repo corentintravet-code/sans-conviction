@@ -1,0 +1,8 @@
+import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
+import { DEFAULT_CONFIG } from '../../config/gameConfig';
+import { t } from '../../i18n';
+import { Avatar } from '../components/Avatar';
+import { Button, TopBar } from '../components/common';
+export function Rules({ onBack }) {
+    return (_jsxs("main", { className: "screen", children: [_jsx(TopBar, { title: t.rules.title }), _jsxs("div", { className: "scroll stack", children: [t.rules.sections.map((s) => (_jsxs("section", { className: "card", children: [_jsx("h2", { children: s.h }), _jsx("p", { children: s.p })] }, s.h))), _jsxs("section", { className: "card", children: [_jsxs("h2", { children: [t.debate.perturbation, "s"] }), _jsx("ul", { className: "effect-list", children: DEFAULT_CONFIG.effects.map((e) => (_jsxs("li", { children: [_jsx("strong", { children: t.effects[e.id].name }), " \u2014 ", t.effects[e.id].rule] }, e.id))) })] }), _jsxs("section", { className: "card", children: [_jsx("h2", { children: t.verdict.title }), _jsx("ul", { className: "effect-list", children: t.verdictNotes.map((n) => (_jsxs("li", { children: [_jsx("strong", { children: n.label }), " \u2014 ", n.criterion] }, n.label))) })] }), _jsx("section", { className: "card avatars-grid", children: DEFAULT_CONFIG.avatars.map((a) => (_jsxs("div", { className: "avatar-card", children: [_jsx(Avatar, { id: a, size: 56 }), _jsx("strong", { children: t.avatars[a].name }), _jsx("small", { children: t.avatars[a].desc })] }, a))) }), _jsx("p", { className: "muted center", children: t.rules.neutral })] }), _jsx("div", { className: "footer-actions", children: _jsx(Button, { onClick: onBack, children: t.common.back }) })] }));
+}

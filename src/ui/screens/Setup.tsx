@@ -35,16 +35,26 @@ export function Setup({ initial, fullVersion, onStart, onBack }: { initial: Game
     // En version gratuite, les familles verrouillées sont toujours actives.
     return all.filter((id) => prev.includes(id) || !canToggle(cfg.themes.find((th) => th.id === id)!.optional));
   });
+  const [arbiterKey, setArbiterKey] = useState<number | null>(() =>
+    initial?.fixedArbiterIndex != null ? rows[initial.fixedArbiterIndex]?.key ?? null : null,
+  );
   const [picking, setPicking] = useState<number | null>(null);
   const [showErrors, setShowErrors] = useState(false);
 
   const firstIndex = Math.max(0, rows.findIndex((r) => r.key === firstKey));
+  const arbiterIndex = arbiterKey === null ? -1 : rows.findIndex((r) => r.key === arbiterKey);
+  // L'arbitre unique ne joue pas : il ne peut pas commencer.
+  const pickArbiter = (key: number | null) => {
+    setArbiterKey(key);
+    if (key !== null && key === firstKey) setFirstKey(rows.find((x) => x.key !== key)!.key);
+  };
   const setup: GameSetup = {
     players: rows.map(({ name, avatar }) => ({ name, avatar })),
     firstPlayerIndex: firstIndex,
     winScore,
     debateSec,
     enabledThemes: themes,
+    fixedArbiterIndex: arbiterIndex >= 0 ? arbiterIndex : null,
   };
   const error = validateSetup(setup, cfg);
 
@@ -88,10 +98,18 @@ export function Setup({ initial, fullVersion, onStart, onBack }: { initial: Game
                 />
                 <div className="setup-sub">
                   <span className="muted small">{t.avatars[r.avatar].name}</span>
-                  <label className={`first-pick ${firstKey === r.key ? 'on' : ''}`}>
-                    <input type="radio" name="first" checked={firstKey === r.key} onChange={() => setFirstKey(r.key)} />
-                    {t.setup.starts}
-                  </label>
+                  {arbiterKey !== r.key && (
+                    <label className={`first-pick ${firstKey === r.key ? 'on' : ''}`}>
+                      <input type="radio" name="first" checked={firstKey === r.key} onChange={() => setFirstKey(r.key)} />
+                      {t.setup.starts}
+                    </label>
+                  )}
+                  {arbiterKey !== null && (
+                    <label className={`first-pick ${arbiterKey === r.key ? 'on' : ''}`}>
+                      <input type="radio" name="arbiter" checked={arbiterKey === r.key} onChange={() => pickArbiter(r.key)} />
+                      ⚖️ {t.setup.arbiter}
+                    </label>
+                  )}
                 </div>
               </div>
               <div className="setup-tools">
@@ -125,6 +143,20 @@ export function Setup({ initial, fullVersion, onStart, onBack }: { initial: Game
         <p className="muted small">
           <strong>{t.setup.firstPlayer}</strong> {t.setup.firstPlayerHint}
         </p>
+
+        <section className="card">
+          <label className="toggle">
+            <span>
+              ⚖️ {t.setup.fixedArbiter}
+              <small className="theme-hint">{t.setup.fixedArbiterHint}</small>
+            </span>
+            <input
+              type="checkbox"
+              checked={arbiterKey !== null}
+              onChange={(e) => pickArbiter(e.target.checked ? (rows.find((x) => x.key !== firstKey) ?? rows[0]).key : null)}
+            />
+          </label>
+        </section>
 
         <section className="card">
           <h2>{t.setup.winScore}</h2>

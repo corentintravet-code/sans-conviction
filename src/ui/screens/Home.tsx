@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { AVATAR_COLORS } from '../../config/gameConfig';
 import { DEFAULT_CONFIG } from '../../config/gameConfig';
-import { ranking } from '../../engine/game';
+import { competitors, ranking } from '../../engine/game';
 import type { GameState } from '../../engine/types';
 import { t } from '../../i18n';
 import { Avatar } from '../components/Avatar';
@@ -10,7 +10,7 @@ import { Button, Confirm } from '../components/common';
 export function Home({ saved, onNew, onResume, onRules, onSettings }: { saved: GameState | null; onNew: () => void; onResume: () => void; onRules: () => void; onSettings: () => void }) {
   const [confirm, setConfirm] = useState(false);
   const inProgress = saved && saved.phase !== 'victory' ? saved : null;
-  const leader = inProgress ? ranking(inProgress.players)[0].player : null;
+  const leader = inProgress ? ranking(competitors(inProgress))[0].player : null;
   return (
     <main className="screen home">
       <div className="home-avatars" aria-hidden>

@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { finalStandings, playerById } from '../../engine/game';
+import { competitors, finalStandings, playerById } from '../../engine/game';
 import type { GameState } from '../../engine/types';
 import { t } from '../../i18n';
 import { sfx } from '../../audio/sound';
@@ -44,7 +44,7 @@ export function VictoryScreen({ game, reduced, onReplay, onNew, onHome }: { game
           })}
         </div>
         <h2>{t.victory.finalRanking}</h2>
-        <RankingBoard players={game.players} standings={ranked} winScore={game.settings.winScore} highlightId={winner.id} />
+        <RankingBoard players={competitors(game)} standings={ranked} winScore={game.settings.winScore} highlightId={winner.id} />
       </div>
       <div className="footer-actions stack">
         <Button onClick={onReplay}>{t.victory.replay}</Button>

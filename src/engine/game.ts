@@ -12,7 +12,7 @@ import type { Action, GameSetup, GameState, Player, Round, RoundResult } from '.
 
 // ---------------------------------------------------------------- création
 
-export type SetupError = 'tooFewPlayers' | 'tooManyPlayers' | 'emptyName' | 'duplicateName' | 'duplicateAvatar' | 'noTheme' | 'badFirstPlayer' | 'badWinScore';
+export type SetupError = 'tooFewPlayers' | 'tooManyPlayers' | 'emptyName' | 'duplicateName' | 'duplicateAvatar' | 'noTheme' | 'badFirstPlayer' | 'badWinScore' | 'badArbiter';
 
 export function validateSetup(setup: GameSetup, config: GameConfig = DEFAULT_CONFIG): SetupError | null {
   const n = setup.players.length;
@@ -25,6 +25,8 @@ export function validateSetup(setup: GameSetup, config: GameConfig = DEFAULT_CON
   if (setup.enabledThemes.length === 0) return 'noTheme';
   if (setup.firstPlayerIndex < 0 || setup.firstPlayerIndex >= n) return 'badFirstPlayer';
   if (!Number.isInteger(setup.winScore) || setup.winScore < 1) return 'badWinScore';
+  const a = setup.fixedArbiterIndex;
+  if (a !== undefined && a !== null && (!Number.isInteger(a) || a < 0 || a >= n || a === setup.firstPlayerIndex)) return 'badArbiter';
   return null;
 }
 
@@ -51,6 +53,7 @@ export function createGame(setup: GameSetup, seed: number, now: number, config: 
     firstIndex: setup.firstPlayerIndex,
     finalLap: false,
     ultimate: null,
+    fixedArbiterId: setup.fixedArbiterIndex != null ? players[setup.fixedArbiterIndex].id : null,
     phase: 'ranking',
     round: null,
     usedQuestionIds: [],
@@ -67,6 +70,11 @@ export function playerById(state: GameState, id: string): Player {
   const p = state.players.find((x) => x.id === id);
   if (!p) throw new Error(`Joueur inconnu : ${id}`);
   return p;
+}
+
+/** Joueurs en compétition (tous, sauf l'arbitre unique s'il y en a un). */
+export function competitors(state: GameState): Player[] {
+  return state.players.filter((p) => p.id !== state.fixedArbiterId);
 }
 
 export function activePlayer(state: GameState): Player {
@@ -94,7 +102,7 @@ export function ranking(players: Player[]): RankedPlayer[] {
  * (le dernier éliminé d'abord), puis les autres joueurs par points.
  */
 export function finalStandings(state: GameState): RankedPlayer[] {
-  if (!state.winnerId) return ranking(state.players);
+  if (!state.winnerId) return ranking(competitors(state));
   const head: string[] = [state.winnerId];
   const duels = state.ultimate?.duels ?? [];
   for (let i = duels.length - 1; i >= 0; i--) {
@@ -103,7 +111,7 @@ export function finalStandings(state: GameState): RankedPlayer[] {
     if (!head.includes(loser)) head.push(loser);
   }
   const top = head.map((id, i) => ({ player: playerById(state, id), rank: i + 1 }));
-  const rest = ranking(state.players.filter((p) => !head.includes(p.id))).map((r) => ({ ...r, rank: r.rank + head.length }));
+  const rest = ranking(competitors(state).filter((p) => !head.includes(p.id))).map((r) => ({ ...r, rank: r.rank + head.length }));
   return [...top, ...rest];
 }
 
@@ -234,7 +242,7 @@ function victory(state: GameState, winnerId: string): GameState {
 /** Le tour de table est fini : un seul qualifié gagne, sinon manche ultime. */
 function resolveEnd(state: GameState, rng: Rng): GameState {
   const goal = state.settings.winScore;
-  const qualified = ranking(state.players)
+  const qualified = ranking(competitors(state))
     .map((r) => r.player)
     .filter((p) => p.score >= goal);
   let contenders = qualified;
@@ -257,16 +265,22 @@ function resolveEnd(state: GameState, rng: Rng): GameState {
 /** Après un verdict : joueur suivant, dernier tour, ou fin de partie. */
 function advanceTurn(state: GameState, activeReachedGoal: boolean, rng: Rng): GameState {
   const n = state.players.length;
+  // Joueur suivant autour de la table ; l'arbitre unique ne prend jamais la main.
+  const next = (i: number) => {
+    let j = (i + 1) % n;
+    while (state.players[j].id === state.fixedArbiterId) j = (j + 1) % n;
+    return j;
+  };
   if (!state.config.finishTableRound) {
     if (activeReachedGoal) return victory(state, state.players[state.turnIndex].id);
-    return { ...state, phase: 'ranking', turnIndex: (state.turnIndex + 1) % n };
+    return { ...state, phase: 'ranking', turnIndex: next(state.turnIndex) };
   }
   const finalLap = state.finalLap || activeReachedGoal;
-  if (!finalLap) return { ...state, phase: 'ranking', turnIndex: (state.turnIndex + 1) % n };
+  if (!finalLap) return { ...state, phase: 'ranking', turnIndex: next(state.turnIndex) };
   // Dernier tour : on va jusqu'au bout du tour de table, en sautant ceux qui ne peuvent plus atteindre l'objectif.
   let i = state.turnIndex;
   for (;;) {
-    i = (i + 1) % n;
+    i = next(i);
     if (i === state.firstIndex) return resolveEnd({ ...state, finalLap }, rng);
     if (canStillReach(state, state.players[i])) return { ...state, finalLap, phase: 'ranking', turnIndex: i };
   }
@@ -292,9 +306,12 @@ export function reduce(state: GameState, action: Action, questions: Question[]):
         candidates = neutral.length > 0 ? neutral : others;
       } else {
         active = activePlayer(state);
-        opponent = rng.pick(state.players.filter((p) => p.id !== active.id));
+        opponent = rng.pick(competitors(state).filter((p) => p.id !== active.id));
         candidates = state.players.filter((p) => p.id !== active.id && p.id !== opponent.id);
       }
+      // Arbitre unique : toujours lui, y compris pour la manche ultime.
+      const fixed = state.players.find((p) => p.id === state.fixedArbiterId);
+      if (fixed) candidates = [fixed];
       const minCount = Math.min(...candidates.map((p) => p.arbiterCount));
       const arbiter = rng.pick(candidates.filter((p) => p.arbiterCount === minCount));
       const { question, used } = drawQuestion(state, questions, rng, u?.theme);

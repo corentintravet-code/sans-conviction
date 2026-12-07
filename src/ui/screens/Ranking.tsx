@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { activePlayer, finalLapThreshold, playerById, ranking, type RankedPlayer } from '../../engine/game';
+import { activePlayer, competitors, finalLapThreshold, playerById, ranking, type RankedPlayer } from '../../engine/game';
 import type { GameState, Player } from '../../engine/types';
 import { t } from '../../i18n';
 import { sfx } from '../../audio/sound';
@@ -64,12 +64,12 @@ export function RankingBoard({
 
 export function RankingScreen({ game, onBegin, onMenu }: { game: GameState; onBegin: () => void; onMenu: () => void }) {
   const last = game.lastResult;
-  const before = useMemo(() => (last ? game.players.map((p) => (p.id === last.activeId ? { ...p, score: p.score - last.gain } : p)) : undefined), [game.id, last?.number]); // eslint-disable-line
+  const before = useMemo(() => (last ? competitors(game).map((p) => (p.id === last.activeId ? { ...p, score: p.score - last.gain } : p)) : undefined), [game.id, last?.number]); // eslint-disable-line
   const goal = game.settings.winScore;
   const u = game.ultimate;
   const initial = game.history.length === 0;
   const next = u ? null : activePlayer(game);
-  const reacher = game.finalLap ? ranking(game.players).find((r) => r.player.score >= goal)?.player : undefined;
+  const reacher = game.finalLap ? ranking(competitors(game)).find((r) => r.player.score >= goal)?.player : undefined;
   const names = (ids: string[]) => ids.map((id) => playerById(game, id).name).join(' et ');
   const lastDuel = u?.duels[u.duels.length - 1];
   return (
@@ -80,7 +80,8 @@ export function RankingScreen({ game, onBegin, onMenu }: { game: GameState; onBe
         {u && !lastDuel && <p className="final-banner">🏆 {t.ranking.ultimateIntro(names(u.contenders), t.themes[u.theme])}</p>}
         {u && lastDuel && <p className="final-banner">🏆 {t.ranking.ultimateNext(playerById(game, lastDuel.winnerId).name, playerById(game, u.contenders[1]).name)}</p>}
         {!u && reacher && <p className="final-banner">🔔 {t.ranking.finalLap(reacher.name, goal, finalLapThreshold(game))}</p>}
-        <RankingBoard key={last?.number ?? 0} players={game.players} before={before} winScore={goal} highlightId={last?.activeId} />
+        {game.fixedArbiterId && <p className="muted small center">⚖️ {t.ranking.fixedArbiter(playerById(game, game.fixedArbiterId).name)}</p>}
+        <RankingBoard key={last?.number ?? 0} players={competitors(game)} before={before} winScore={goal} highlightId={last?.activeId} />
       </div>
       <div className="footer-actions">
         {next && (

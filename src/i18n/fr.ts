@@ -44,6 +44,9 @@ export const fr = {
     firstPlayer: 'Qui commence ?',
     firstPlayerHint: 'Le premier à avoir eu le droit de vote (le plus âgé).',
     starts: 'Commence',
+    arbiter: 'Arbitre',
+    fixedArbiter: 'Arbitre unique',
+    fixedArbiterHint: 'Une personne arbitre toute la partie et ne joue pas. Cochez « Arbitre » à côté de son prénom.',
     duration: 'Durée du débat',
     winScore: 'Objectif de points (premier arrivé à…)',
     winScoreValue: (n: number) => `${n}`,
@@ -62,6 +65,7 @@ export const fr = {
       noTheme: 'Activez au moins une famille de questions.',
       badFirstPlayer: 'Choisissez qui commence.',
       badWinScore: 'Choisissez un objectif de points.',
+      badArbiter: 'Choisissez l’arbitre unique (il ne peut pas commencer).',
     } satisfies Record<SetupError, string>,
   },
 
@@ -73,6 +77,7 @@ export const fr = {
     initialTitle: 'Tout le monde part de zéro',
     goal: (n: number) => `Premier à ${n} points`,
     nextTurn: (name: string) => `Au tour de ${name}`,
+    fixedArbiter: (name: string) => `Arbitre de la partie : ${name}`,
     startRound: 'Lancer la manche',
     gained: (name: string, n: number) =>
       n > 0 ? `${name} gagne ${n} point${n > 1 ? 's' : ''} !` : n < 0 ? `${name} perd ${-n} point${n < -1 ? 's' : ''} !` : `${name} ne marque pas cette fois.`,
@@ -243,7 +248,7 @@ export const fr = {
       },
       {
         h: 'Une manche',
-        p: 'Le téléphone tire un contradicteur et un arbitre parmi les autres joueurs, puis un sujet et les positions. Le joueur actif ouvre le débat ; le contradicteur défend la position opposée. Tout se joue à l’oral.',
+        p: 'Le téléphone tire un contradicteur et un arbitre parmi les autres joueurs (ou garde l’arbitre unique si vous avez choisi cette option), puis un sujet et les positions. Le joueur actif ouvre le débat ; le contradicteur défend la position opposée. Tout se joue à l’oral.',
       },
       {
         h: 'Le verdict',

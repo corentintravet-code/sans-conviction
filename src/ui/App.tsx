@@ -28,6 +28,7 @@ function setupFrom(game: GameState): GameSetup {
     winScore: game.settings.winScore,
     debateSec: game.settings.debateSec,
     enabledThemes: game.settings.enabledThemes,
+    fixedArbiterIndex: game.fixedArbiterId ? game.players.findIndex((p) => p.id === game.fixedArbiterId) : null,
   };
 }
 

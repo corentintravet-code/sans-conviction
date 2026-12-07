@@ -366,9 +366,19 @@ p {
 }
 .setup-sub {
   display: flex;
-  justify-content: space-between;
+  flex-wrap: wrap;
+  justify-content: flex-end;
   align-items: center;
   gap: 6px;
+}
+.setup-sub > :first-child {
+  margin-right: auto;
+}
+.setup-main {
+  min-width: 0;
+}
+.first-pick {
+  white-space: nowrap;
 }
 .first-pick {
   font-size: 0.75rem;

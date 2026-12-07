@@ -5,6 +5,7 @@ import {
   availableHelpers,
   checkEffect,
   checkHelp,
+  competitors,
   computeGain,
   createGame,
   finalStandings,
@@ -440,5 +441,40 @@ describe('sauvegarde', () => {
     expect(b).toEqual(a);
     clearGame(store);
     expect(loadGame(store)).toBeNull();
+  });
+});
+
+describe('arbitre unique', () => {
+  it('refuse un arbitre unique qui commence ou hors liste', () => {
+    expect(validateSetup(setup(3, { fixedArbiterIndex: 0 }))).toBe('badArbiter');
+    expect(validateSetup(setup(3, { fixedArbiterIndex: 3 }))).toBe('badArbiter');
+    expect(validateSetup(setup(3, { fixedArbiterIndex: 2 }))).toBeNull();
+  });
+
+  it('arbitre toutes les manches, ne joue jamais et ne figure pas au classement', () => {
+    let g = createGame(setup(3, { fixedArbiterIndex: 1 }), 5, 0);
+    const arb = g.players[1].id;
+    const actives: string[] = [];
+    for (let i = 0; i < 6; i++) {
+      const d = toDuel(g);
+      expect(d.round!.arbiterId).toBe(arb);
+      expect(d.round!.opponentId).not.toBe(arb);
+      actives.push(d.round!.activeId);
+      g = playRound(g, 0);
+    }
+    expect(actives).toEqual(['p1', 'p3', 'p1', 'p3', 'p1', 'p3']);
+    expect(ranking(competitors(g)).map((r) => r.player.id)).not.toContain(arb);
+  });
+
+  it('reste arbitre pendant la manche ultime et n’est pas sur le podium', () => {
+    let g = withScores(createGame(setup(4, { fixedArbiterIndex: 2 }), 33, 0), [14, 13, 0, 1]);
+    g = playRound(g, 2);
+    g = playRound(g, 2);
+    expect(g.ultimate).not.toBeNull();
+    const d = run(g, { type: 'BEGIN_ROUND' });
+    expect(d.round!.arbiterId).toBe(g.players[2].id);
+    const v = run(startDebate(d), { type: 'END_DEBATE', now: 5000 });
+    const end = run(v, { type: 'SUBMIT_FINAL', winnerId: v.round!.activeId });
+    expect(finalStandings(end).map((r) => r.player.id)).not.toContain(g.players[2].id);
   });
 });
