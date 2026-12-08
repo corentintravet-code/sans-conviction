@@ -82,6 +82,8 @@ export interface GameSettings {
   winScore: number;
   debateSec: number;
   enabledThemes: ThemeId[];
+  /** Version gratuite : seules les questions gratuites sont tirées. */
+  limited?: boolean;
 }
 
 export interface GameState {
@@ -122,6 +124,8 @@ export interface GameSetup {
   enabledThemes: ThemeId[];
   /** Option « arbitre unique » : index du joueur qui arbitre toute la partie. */
   fixedArbiterIndex?: number | null;
+  /** Partie en version gratuite (questions limitées). */
+  limited?: boolean;
 }
 
 export type Action =

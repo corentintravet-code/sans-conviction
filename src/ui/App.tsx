@@ -71,7 +71,8 @@ export function App() {
   };
 
   const startGame = (s: GameSetup) => {
-    const g = createGame(s, randomSeed(), Date.now(), DEFAULT_CONFIG);
+    // La version (gratuite ou complète) est celle du moment où la partie commence.
+    const g = createGame({ ...s, limited: !prefs.fullVersion }, randomSeed(), Date.now(), DEFAULT_CONFIG);
     setGame(g);
     setView('game');
   };
@@ -90,10 +91,10 @@ export function App() {
           clearGame();
           setGame(null);
         }}
-        onBack={() => setView('home')}
+        onBack={() => setView(back === 'setup' ? 'setup' : 'home')}
       />
     );
-  else if (view === 'setup') content = <Setup initial={setupSeed} fullVersion={prefs.fullVersion} onStart={startGame} onBack={() => setView('home')} />;
+  else if (view === 'setup') content = <Setup initial={setupSeed} fullVersion={prefs.fullVersion} onStart={startGame} onBack={() => setView('home')} onUnlock={() => go('settings')} />;
   else if (view === 'game' && game) {
     switch (game.phase) {
       case 'ranking':
@@ -140,6 +141,7 @@ export function App() {
     content = (
       <Home
         saved={game}
+        fullVersion={prefs.fullVersion}
         onNew={() => {
           setSetupSeed(game ? setupFrom(game) : null);
           go('setup');

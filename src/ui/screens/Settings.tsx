@@ -4,6 +4,7 @@ import { t } from '../../i18n';
 import { buyFullVersion, purchasesSupported, restorePurchases, subscribePurchase, type PurchaseState } from '../../purchase/purchase';
 import type { Prefs } from '../../storage/persist';
 import { Button, Confirm, TopBar } from '../components/common';
+import { totalLabel } from '../freeVersion';
 
 export function Settings({ prefs, onChange, hasGame, onErase, onBack }: { prefs: Prefs; onChange: (p: Prefs) => void; hasGame: boolean; onErase: () => void; onBack: () => void }) {
   const [confirm, setConfirm] = useState(false);
@@ -72,13 +73,13 @@ function FullVersionCard({ owned }: { owned: boolean }) {
     return (
       <section className="card">
         <h2>✓ {t.settings.fullOwned}</h2>
-        <p className="muted small">{t.settings.fullPitch}</p>
+        <p className="muted small">{t.settings.fullPitch(totalLabel())}</p>
       </section>
     );
   return (
     <section className="card stack">
       <h2>{t.settings.fullTitle}</h2>
-      <p className="muted small">{t.settings.fullPitch}</p>
+      <p className="muted small">{t.settings.fullPitch(totalLabel())}</p>
       <Button disabled={!p?.ready || p.busy} onClick={() => buyFullVersion()}>
         {p?.busy ? t.settings.fullBusy : t.settings.fullBuy(p?.price ?? t.settings.fullDefaultPrice)}
       </Button>

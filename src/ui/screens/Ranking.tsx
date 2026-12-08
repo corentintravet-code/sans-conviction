@@ -5,6 +5,7 @@ import { t } from '../../i18n';
 import { sfx } from '../../audio/sound';
 import { Avatar } from '../components/Avatar';
 import { Button, Tokens, TopBar } from '../components/common';
+import { FREE_COUNT, totalLabel } from '../freeVersion';
 
 const ROW_H = 76;
 
@@ -79,6 +80,7 @@ export function RankingScreen({ game, onBegin, onMenu }: { game: GameState; onBe
         {last && <p className={`gain-banner ${last.gain > 0 ? 'pos' : last.gain < 0 ? 'neg' : ''}`}>{t.ranking.gained(playerById(game, last.activeId).name, last.gain)}</p>}
         {u && !lastDuel && <p className="final-banner">🏆 {t.ranking.ultimateIntro(names(u.contenders), t.themes[u.theme])}</p>}
         {u && lastDuel && <p className="final-banner">🏆 {t.ranking.ultimateNext(playerById(game, lastDuel.winnerId).name, playerById(game, u.contenders[1]).name)}</p>}
+        {game.settings.limited && game.history.length >= FREE_COUNT && !u && <p className="free-banner">{t.free.exhausted(FREE_COUNT, totalLabel())}</p>}
         {!u && reacher && <p className="final-banner">🔔 {t.ranking.finalLap(reacher.name, goal, finalLapThreshold(game))}</p>}
         {game.fixedArbiterId && <p className="muted small center">⚖️ {t.ranking.fixedArbiter(playerById(game, game.fixedArbiterId).name)}</p>}
         <RankingBoard key={last?.number ?? 0} players={competitors(game)} before={before} winScore={goal} highlightId={last?.activeId} />

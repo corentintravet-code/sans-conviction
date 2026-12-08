@@ -63,7 +63,7 @@ privacy = head('Politique de confidentialité') + f"""
 <p>Apple et Google peuvent collecter des données liées au téléchargement, aux mises à jour et, si tu l’as accepté dans les réglages de ton appareil, aux rapports de plantage. Ces traitements relèvent de leur responsabilité ; nous ne recevons que des statistiques anonymes et agrégées. Ce site et la version web du jeu sont hébergés par GitHub (GitHub Pages), qui peut enregistrer l’adresse IP des visiteurs pour des raisons de sécurité, selon sa propre politique de confidentialité.</p>
 
 <h2>6. Enfants</h2>
-<p>L’Application est destinée aux personnes de 13 ans et plus. Comme elle ne collecte aucune donnée, elle ne collecte pas non plus de données d’enfants. La famille « Morale &amp; tabous » aborde des sujets de société sensibles et peut être désactivée avant chaque partie.</p>
+<p>L’Application est destinée aux personnes de 13 ans et plus. Comme elle ne collecte aucune donnée, elle ne collecte pas non plus de données d’enfants. La famille « Morale &amp; tabous » aborde des sujets de société sensibles : elle n’est pas incluse dans la version gratuite, et la version complète permet de l’activer ou non avant chaque partie.</p>
 
 <h2>7. Tes droits</h2>
 <p>Conformément au Règlement général sur la protection des données (RGPD) et à la loi Informatique et Libertés, tu disposes d’un droit d’accès, de rectification, d’effacement, de limitation, d’opposition et de portabilité. Comme nous ne détenons aucune donnée te concernant, tu peux effacer toutes les informations stockées en supprimant l’Application. Pour toute question : {mail}. Tu peux aussi saisir la CNIL (<a href="https://www.cnil.fr">www.cnil.fr</a>).</p>
@@ -82,6 +82,9 @@ help_ = head('Aide et contact') + f"""
 <h2>Comment jouer ?</h2>
 <p>De 3 à 6 joueurs, autour d’un seul téléphone. À chaque manche, le téléphone désigne un joueur actif, un contradicteur et un arbitre, puis tire un sujet et attribue les positions POUR et CONTRE. Le joueur actif a 90 secondes pour convaincre ; l’arbitre lui donne 0, 1 ou 2 points. Le premier à l’objectif (5 ou 7 points) gagne, après un dernier tour d’équité. Les règles complètes sont dans l’application, rubrique « Règles rapides ».</p>
 
+<h2>Quelle différence entre la version gratuite et la version complète ?</h2>
+<p>La version gratuite propose 20 sujets de débat dans quatre familles. La version complète, en achat unique sans abonnement, débloque l’ensemble des sujets (plus de 180 aujourd’hui, enrichis régulièrement), la famille « Morale &amp; tabous » et le libre choix des familles à chaque partie.</p>
+
 <h2>J’ai acheté la version complète sur un autre téléphone</h2>
 <p>Ouvre <strong>Réglages</strong> puis touche <strong>Restaurer mes achats</strong>, en étant connecté au même compte Apple ou Google que lors de l’achat. La version complète est un achat unique, sans abonnement.</p>
 
@@ -89,7 +92,7 @@ help_ = head('Aide et contact') + f"""
 <p>La partie en cours est enregistrée automatiquement sur le téléphone après chaque action. Elle est perdue si l’application est supprimée, si les données de l’application sont effacées, ou si une nouvelle partie est lancée.</p>
 
 <h2>Certains sujets mettent mal à l’aise</h2>
-<p>La famille « Morale &amp; tabous » peut être désactivée avant chaque partie, sur l’écran des joueurs. Dans le jeu, on juge la qualité de l’argumentation, jamais l’opinion : les positions sont tirées au sort.</p>
+<p>La famille « Morale &amp; tabous » n’est pas incluse dans la version gratuite. Avec la version complète, elle peut être activée ou non avant chaque partie, sur l’écran des joueurs. Dans le jeu, on juge la qualité de l’argumentation, jamais l’opinion : les positions sont tirées au sort.</p>
 
 <h2>Je veux proposer un sujet</h2>
 <p>Avec plaisir ! Envoie-le à {mail}. Le jeu s’enrichit régulièrement de nouvelles questions.</p>

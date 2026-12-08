@@ -33,6 +33,8 @@ export function validateSetup(setup: GameSetup, config: GameConfig = DEFAULT_CON
 export function createGame(setup: GameSetup, seed: number, now: number, config: GameConfig = DEFAULT_CONFIG): GameState {
   const err = validateSetup(setup, config);
   if (err) throw new Error(`Configuration invalide : ${err}`);
+  // Version gratuite : les familles réservées à la version complète sont retirées.
+  const enabledThemes = setup.limited ? setup.enabledThemes.filter((th) => !config.paidThemes.includes(th)) : [...setup.enabledThemes];
   const players: Player[] = setup.players.map((p, i) => ({
     id: `p${i + 1}`,
     name: p.name.trim(),
@@ -47,7 +49,7 @@ export function createGame(setup: GameSetup, seed: number, now: number, config: 
     id: `g${now.toString(36)}${(seed >>> 0).toString(36)}`,
     createdAt: now,
     config,
-    settings: { winScore: setup.winScore, debateSec: setup.debateSec, enabledThemes: [...setup.enabledThemes] },
+    settings: { winScore: setup.winScore, debateSec: setup.debateSec, enabledThemes, limited: !!setup.limited },
     players,
     turnIndex: setup.firstPlayerIndex,
     firstIndex: setup.firstPlayerIndex,
@@ -120,7 +122,15 @@ export function rankOf(players: Player[], id: string): number {
 }
 
 /** Questions encore disponibles, par famille active. */
-export function remainingQuestions(state: GameState, questions: Question[]): Question[] {
+/** Questions accessibles dans cette partie (toutes, ou les gratuites en version gratuite). */
+export function playableQuestions(state: GameState, questions: Question[]): Question[] {
+  if (!state.settings.limited) return questions;
+  const free = new Set(state.config.freeQuestionIds ?? []);
+  return questions.filter((q) => free.has(q.id));
+}
+
+export function remainingQuestions(state: GameState, all: Question[]): Question[] {
+  const questions = playableQuestions(state, all);
   const used = new Set(state.usedQuestionIds);
   const enabled = new Set(state.settings.enabledThemes);
   return questions.filter((q) => enabled.has(q.theme) && !used.has(q.id));
@@ -130,7 +140,8 @@ function themeOrder(state: GameState, a: ThemeId, b: ThemeId): number {
   return state.config.themes.findIndex((t) => t.id === a) - state.config.themes.findIndex((t) => t.id === b);
 }
 
-function drawQuestion(state: GameState, questions: Question[], rng: Rng, onlyTheme?: ThemeId): { question: Question; used: string[] } {
+function drawQuestion(state: GameState, all: Question[], rng: Rng, onlyTheme?: ThemeId): { question: Question; used: string[] } {
+  const questions = playableQuestions(state, all);
   const allowed = new Set<ThemeId>(onlyTheme ? [onlyTheme] : state.settings.enabledThemes);
   let used = state.usedQuestionIds;
   let pool = questions.filter((q) => allowed.has(q.theme) && !used.includes(q.id));

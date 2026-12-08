@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { DEFAULT_CONFIG, themeColor, type AvatarId, type ThemeId } from '../../config/gameConfig';
 import { validateSetup } from '../../engine/game';
+import { FREE_COUNT, totalLabel } from '../freeVersion';
 import type { GameSetup, PlayerSetup } from '../../engine/types';
 import { t } from '../../i18n';
 import { Avatar } from '../components/Avatar';
@@ -18,8 +19,21 @@ function freeAvatar(rows: Row[]): AvatarId {
   return cfg.avatars.find((a) => !rows.some((r) => r.avatar === a)) ?? cfg.avatars[0];
 }
 
-export function Setup({ initial, fullVersion, onStart, onBack }: { initial: GameSetup | null; fullVersion: boolean; onStart: (s: GameSetup) => void; onBack: () => void }) {
-  const canToggle = (optional: boolean) => fullVersion || optional || !cfg.freeVersionOptionalOnly;
+export function Setup({
+  initial,
+  fullVersion,
+  onStart,
+  onBack,
+  onUnlock,
+}: {
+  initial: GameSetup | null;
+  fullVersion: boolean;
+  onStart: (s: GameSetup) => void;
+  onBack: () => void;
+  onUnlock: () => void;
+}) {
+  // Version gratuite : familles imposées, celles de la version complète exclues.
+  const isPaid = (id: ThemeId) => cfg.paidThemes.includes(id);
   const [rows, setRows] = useState<Row[]>(() => {
     if (initial) return initial.players.map((p) => ({ ...p, key: keySeq++ }));
     const out: Row[] = [];
@@ -31,9 +45,7 @@ export function Setup({ initial, fullVersion, onStart, onBack }: { initial: Game
   const [winScore, setWinScore] = useState(initial?.winScore ?? cfg.defaultWinScore);
   const [themes, setThemes] = useState<ThemeId[]>(() => {
     const all = cfg.themes.map((th) => th.id);
-    const prev = initial?.enabledThemes ?? all;
-    // En version gratuite, les familles verrouillées sont toujours actives.
-    return all.filter((id) => prev.includes(id) || !canToggle(cfg.themes.find((th) => th.id === id)!.optional));
+    return initial?.enabledThemes && fullVersion ? all.filter((id) => initial.enabledThemes.includes(id)) : all;
   });
   const [arbiterKey, setArbiterKey] = useState<number | null>(() =>
     initial?.fixedArbiterIndex != null ? rows[initial.fixedArbiterIndex]?.key ?? null : null,
@@ -53,7 +65,8 @@ export function Setup({ initial, fullVersion, onStart, onBack }: { initial: Game
     firstPlayerIndex: firstIndex,
     winScore,
     debateSec,
-    enabledThemes: themes,
+    enabledThemes: fullVersion ? themes : cfg.themes.map((th) => th.id).filter((id) => !isPaid(id)),
+    limited: !fullVersion,
     fixedArbiterIndex: arbiterIndex >= 0 ? arbiterIndex : null,
   };
   const error = validateSetup(setup, cfg);
@@ -182,22 +195,33 @@ export function Setup({ initial, fullVersion, onStart, onBack }: { initial: Game
 
         <section className="card">
           <h2>{t.setup.themes}</h2>
+          {!fullVersion && (
+            <div className="free-banner">
+              <strong>{t.free.title}</strong>
+              <span>{t.free.setup(FREE_COUNT, totalLabel())}</span>
+              <button className="mini" onClick={onUnlock}>
+                {t.free.cta}
+              </button>
+            </div>
+          )}
           <ul className="theme-toggles">
             {cfg.themes.map((th) => {
-              const on = themes.includes(th.id);
+              const locked = !fullVersion && isPaid(th.id);
+              const on = fullVersion ? themes.includes(th.id) : !locked;
               return (
                 <li key={th.id}>
-                  <label className="toggle" style={{ ['--accent' as string]: themeColor(cfg, th.id) }}>
+                  <label className={`toggle ${locked ? 'locked' : ''}`} style={{ ['--accent' as string]: themeColor(cfg, th.id) }}>
                     <span className="theme-dot" />
                     <span className={on ? '' : 'muted'}>
                       {t.themes[th.id]}
-                      {!on && <em> · {t.setup.themeOff}</em>}
+                      {locked && <em className="paid-tag"> · {t.free.paidOnly}</em>}
+                      {fullVersion && !on && <em> · {t.setup.themeOff}</em>}
                       <small className="theme-hint">{t.themeHints[th.id]}</small>
                     </span>
                     <input
                       type="checkbox"
                       checked={on}
-                      disabled={!canToggle(th.optional)}
+                      disabled={!fullVersion}
                       onChange={(e) => setThemes((ts) => (e.target.checked ? [...ts, th.id] : ts.filter((x) => x !== th.id)))}
                     />
                   </label>
@@ -205,7 +229,6 @@ export function Setup({ initial, fullVersion, onStart, onBack }: { initial: Game
               );
             })}
           </ul>
-          {!fullVersion && cfg.freeVersionOptionalOnly && <p className="muted small">{t.setup.lockedHint}</p>}
         </section>
       </div>
       <div className="footer-actions">

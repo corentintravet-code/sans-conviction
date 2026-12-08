@@ -53,8 +53,6 @@ export const fr = {
     seconds: (s: number) => `${s} s`,
     themes: 'Familles de questions',
     themeOff: 'désactivée',
-    locked: 'Version complète',
-    lockedHint: 'Choisir ses familles de questions est réservé à la version complète (Réglages).',
     start: 'Lancer la partie',
     errors: {
       tooFewPlayers: 'Il faut au moins 3 joueurs.',
@@ -67,6 +65,16 @@ export const fr = {
       badWinScore: 'Choisissez un objectif de points.',
       badArbiter: 'Choisissez l’arbitre unique (il ne peut pas commencer).',
     } satisfies Record<SetupError, string>,
+  },
+
+  /** Version gratuite (limitée) et incitation à la version complète. */
+  free: {
+    title: 'Version gratuite',
+    home: (n: number, total: string) => `Version gratuite : ${n} sujets sur plus de ${total}, sans « Morale & tabous ».`,
+    setup: (n: number, total: string) => `${n} sujets tirés au sort parmi plus de ${total}. La famille « Morale & tabous » et le choix des familles sont réservés à la version complète.`,
+    exhausted: (n: number, total: string) => `Vous avez joué les ${n} sujets gratuits : ils vont maintenant revenir. Débloquez plus de ${total} sujets dans les Réglages.`,
+    cta: 'Voir la version complète',
+    paidOnly: 'version complète',
   },
 
   /** Rappel d'impartialité affiché à l'arbitre pendant le débat et le verdict. */
@@ -169,9 +177,9 @@ export const fr = {
     sound: 'Effets sonores',
     reducedMotion: 'Réduire les animations',
     fullVersionTest: 'Version complète (test)',
-    fullVersionTestHint: 'Version web de test : débloque le choix des familles de questions.',
+    fullVersionTestHint: 'Version web de test : débloque tous les sujets et le choix des familles.',
     fullTitle: 'Version complète',
-    fullPitch: 'Choisissez librement les familles de questions jouées à chaque partie. Achat unique, sans abonnement.',
+    fullPitch: (total: string) => `Plus de ${total} sujets au lieu de 20, la famille « Morale & tabous » et le libre choix des familles à chaque partie. Achat unique, sans abonnement.`,
     fullOwned: 'Version complète débloquée',
     fullBuy: (price: string) => `Débloquer pour ${price}`,
     fullDefaultPrice: '4,99 €',

@@ -60,10 +60,12 @@ export interface GameConfig {
   /** Score plancher : les pénalités ne font jamais descendre un joueur en dessous. */
   minScore: number;
   /**
-   * Version gratuite : seules les familles « optional » peuvent être désactivées.
-   * Version complète (payante) : le groupe choisit librement ses familles.
+   * Version gratuite : uniquement ces questions (un échantillon), sans les familles
+   * de `paidThemes`, et sans choix des familles. Version complète : toutes les questions,
+   * toutes les familles, au choix du groupe.
    */
-  freeVersionOptionalOnly: boolean;
+  freeQuestionIds: string[];
+  paidThemes: ThemeId[];
   /** Comment choisir la famille : uniforme parmi les familles actives qui ont encore des questions. */
   themeDraw: 'uniform' | 'weightedByRemaining';
   /** Quand toutes les questions actives sont épuisées : on remet le paquet à zéro. */
@@ -93,7 +95,14 @@ export const DEFAULT_CONFIG: GameConfig = {
   verdictNotes: [0, 1, 2],
   allowNegativeGain: true,
   minScore: 0,
-  freeVersionOptionalOnly: true,
+  // 20 sujets gratuits : 5 par famille accessible.
+  freeQuestionIds: [
+    'soc-003', 'soc-005', 'soc-015', 'soc-027', 'soc-035',
+    'pol-001', 'pol-017', 'pol-020', 'pol-027', 'pol-040',
+    'fut-001', 'fut-004', 'fut-016', 'fut-019', 'fut-025',
+    'abs-002', 'abs-003', 'abs-012', 'abs-022', 'abs-030',
+  ],
+  paidThemes: ['touchy'],
   themeDraw: 'uniform',
   recycleWhenExhausted: true,
   allowSameEffectTwicePerRound: false,

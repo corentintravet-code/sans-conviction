@@ -1256,3 +1256,43 @@ p {
   font-size: 0.85rem;
   text-decoration: underline;
 }
+
+/* Version gratuite */
+.free-pill {
+  margin: 4px auto 0;
+  max-width: 320px;
+  background: rgba(255, 210, 31, 0.1);
+  border: 1px solid rgba(255, 210, 31, 0.45);
+  color: #ffe27a;
+  border-radius: 14px;
+  padding: 8px 12px;
+  font: inherit;
+  font-size: 0.8rem;
+  line-height: 1.35;
+  cursor: pointer;
+}
+.free-banner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  background: rgba(255, 210, 31, 0.08);
+  border: 1px solid rgba(255, 210, 31, 0.4);
+  color: #ffe27a;
+  border-radius: 14px;
+  padding: 10px 12px;
+  margin: 0 0 10px;
+  font-size: 0.85rem;
+  line-height: 1.35;
+}
+.free-banner strong {
+  color: #ffd21f;
+}
+.toggle.locked {
+  opacity: 0.55;
+}
+.paid-tag {
+  color: #ffd21f;
+  font-style: normal;
+  font-weight: 700;
+}

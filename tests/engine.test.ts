@@ -478,3 +478,27 @@ describe('arbitre unique', () => {
     expect(finalStandings(end).map((r) => r.player.id)).not.toContain(g.players[2].id);
   });
 });
+
+describe('version gratuite', () => {
+  it('ne tire que les 20 sujets gratuits, jamais « Morale & tabous », puis les fait revenir', () => {
+    let g = createGame(setup(3, { limited: true }), 9, 0);
+    expect(g.settings.enabledThemes).not.toContain('touchy');
+    const free = new Set(DEFAULT_CONFIG.freeQuestionIds);
+    expect(free.size).toBe(20);
+    expect(QUESTIONS.filter((q) => free.has(q.id)).length).toBe(20);
+    const seen: string[] = [];
+    for (let i = 0; i < 30; i++) {
+      const d = toDuel(g);
+      seen.push(d.round!.questionId);
+      g = playRound(g, 0);
+    }
+    expect(seen.every((id) => free.has(id))).toBe(true);
+    expect(new Set(seen.slice(0, 20)).size).toBe(20);
+  });
+
+  it('la version complète tire dans toutes les questions', () => {
+    const g = createGame(setup(3), 9, 0);
+    expect(g.settings.limited).toBe(false);
+    expect(g.settings.enabledThemes).toContain('touchy');
+  });
+});

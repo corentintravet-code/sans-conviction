@@ -6,8 +6,23 @@ import type { GameState } from '../../engine/types';
 import { t } from '../../i18n';
 import { Avatar } from '../components/Avatar';
 import { Button, Confirm } from '../components/common';
+import { FREE_COUNT, totalLabel } from '../freeVersion';
 
-export function Home({ saved, onNew, onResume, onRules, onSettings }: { saved: GameState | null; onNew: () => void; onResume: () => void; onRules: () => void; onSettings: () => void }) {
+export function Home({
+  saved,
+  fullVersion,
+  onNew,
+  onResume,
+  onRules,
+  onSettings,
+}: {
+  saved: GameState | null;
+  fullVersion: boolean;
+  onNew: () => void;
+  onResume: () => void;
+  onRules: () => void;
+  onSettings: () => void;
+}) {
   const [confirm, setConfirm] = useState(false);
   const inProgress = saved && saved.phase !== 'victory' ? saved : null;
   const leader = inProgress ? ranking(competitors(inProgress))[0].player : null;
@@ -25,6 +40,11 @@ export function Home({ saved, onNew, onResume, onRules, onSettings }: { saved: G
         <span>Convictions</span>
       </h1>
       <p className="tagline">{t.tagline}</p>
+      {!fullVersion && (
+        <button className="free-pill" onClick={onSettings}>
+          {t.free.home(FREE_COUNT, totalLabel())} <u>{t.free.cta}</u>
+        </button>
+      )}
       <div className="stack home-actions">
         {inProgress && (
           <Button onClick={onResume}>
