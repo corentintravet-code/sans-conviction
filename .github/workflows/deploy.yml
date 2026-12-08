@@ -25,9 +25,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
+      # Le jeu est servi à la racine du domaine 100convictions.fr.
       - run: npm run build
-        env:
-          BASE_PATH: /${{ github.event.repository.name }}/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

@@ -41,7 +41,7 @@ Pour tester sur un téléphone pendant le développement : `npm run dev -- --hos
 
 1. Dans le dépôt : **Settings → Pages → Source : GitHub Actions**.
 2. Onglet **Actions** → « Déployer sur GitHub Pages » → **Run workflow**.
-3. Le jeu est publié sur `https://<compte>.github.io/sans-conviction/`.
+3. Le jeu est publié sur `https://100convictions.fr/` (domaine personnalisé ; fichier `public/CNAME`).
 
 ### Autre hébergeur statique (Netlify, Vercel, Cloudflare Pages…)
 
