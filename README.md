@@ -46,7 +46,7 @@ Pour tester sur un téléphone pendant le développement : `npm run dev -- --hos
 ### Autre hébergeur statique (Netlify, Vercel, Cloudflare Pages…)
 
 Commande de build `npm run build`, dossier publié `dist`. Si le jeu est servi dans un sous-dossier,
-définir la variable `BASE_PATH` (ex. `BASE_PATH=/sans-conviction/`).
+les chemins relatifs (`./`) le gèrent tout seuls ; `BASE_PATH` peut forcer un chemin absolu.
 
 ## Organisation du code
 

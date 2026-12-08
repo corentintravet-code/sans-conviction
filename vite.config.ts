@@ -2,8 +2,9 @@ import { defineConfig } from 'vitest/config';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 
-// BASE_PATH permet de publier le jeu dans un sous-dossier (ex. GitHub Pages : /sans-conviction/).
-const base = process.env.BASE_PATH ?? '/';
+// Chemins relatifs (./) : le jeu marche aussi bien sur 100convictions.fr/ que sur github.io/sans-conviction/.
+// BASE_PATH permet de forcer un chemin absolu si besoin.
+const base = process.env.BASE_PATH ?? './';
 
 export default defineConfig({
   base,
