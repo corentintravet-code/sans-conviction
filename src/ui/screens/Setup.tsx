@@ -42,7 +42,7 @@ export function Setup({
   });
   const [firstKey, setFirstKey] = useState<number>(() => rows[initial?.firstPlayerIndex ?? 0]?.key ?? rows[0].key);
   const [debateSec, setDebateSec] = useState(initial?.debateSec ?? cfg.defaultDebateSec);
-  const [winScore, setWinScore] = useState(initial?.winScore ?? cfg.defaultWinScore);
+  const [winScore, setWinScore] = useState(initial?.winScore && cfg.winScoreOptions.includes(initial.winScore) ? initial.winScore : cfg.defaultWinScore);
   const [themes, setThemes] = useState<ThemeId[]>(() => {
     const all = cfg.themes.map((th) => th.id);
     return initial?.enabledThemes && fullVersion ? all.filter((id) => initial.enabledThemes.includes(id)) : all;

@@ -268,7 +268,7 @@ export const fr = {
     sections: [
       {
         h: 'Le but',
-        p: 'Atteindre l’objectif de points (5 ou 7 points, choisi en début de partie). Chaque manche, un joueur défend une position tirée au hasard — POUR ou CONTRE — peu importe ce qu’il pense vraiment.',
+        p: 'Atteindre l’objectif de points (4 ou 6 points, choisi en début de partie). Chaque manche, un joueur défend une position tirée au hasard — POUR ou CONTRE — peu importe ce qu’il pense vraiment.',
       },
       {
         h: 'Une manche',
