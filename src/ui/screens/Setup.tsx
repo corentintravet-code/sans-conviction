@@ -199,6 +199,7 @@ export function Setup({
             <div className="free-banner">
               <strong>{t.free.title}</strong>
               <span>{t.free.setup(FREE_COUNT, totalLabel())}</span>
+              <span className="free-pitch">{t.free.pitch(totalLabel())}</span>
               <button className="mini" onClick={onUnlock}>
                 {t.free.cta}
               </button>

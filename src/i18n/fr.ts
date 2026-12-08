@@ -73,7 +73,8 @@ export const fr = {
     home: (n: number, total: string) => `Version gratuite : ${n} sujets sur plus de ${total}, sans « Morale & tabous ».`,
     setup: (n: number, total: string) => `${n} sujets tirés au sort parmi plus de ${total}. La famille « Morale & tabous » et le choix des familles sont réservés à la version complète.`,
     exhausted: (n: number, total: string) => `Vous avez joué les ${n} sujets gratuits : ils vont maintenant revenir. Débloquez plus de ${total} sujets dans les Réglages.`,
-    cta: 'Voir la version complète',
+    pitch: (total: string) => `🔓 Version complète : plus de ${total} sujets, 9× plus de débats, et les sujets qui piquent.`,
+    cta: 'Débloquer la version complète',
     paidOnly: 'version complète',
   },
 

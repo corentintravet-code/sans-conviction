@@ -1296,3 +1296,10 @@ p {
   font-style: normal;
   font-weight: 700;
 }
+
+.free-pitch {
+  display: block;
+  color: #ffd21f;
+  font-weight: 800;
+  margin-bottom: 4px;
+}

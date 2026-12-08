@@ -42,7 +42,8 @@ export function Home({
       <p className="tagline">{t.tagline}</p>
       {!fullVersion && (
         <button className="free-pill" onClick={onSettings}>
-          {t.free.home(FREE_COUNT, totalLabel())} <u>{t.free.cta}</u>
+          <strong className="free-pitch">{t.free.pitch(totalLabel())}</strong>
+          <span>{t.free.home(FREE_COUNT, totalLabel())}</span> <u>{t.free.cta}</u>
         </button>
       )}
       <div className="stack home-actions">
