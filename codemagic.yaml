@@ -1,0 +1,27 @@
+# Fabrication des applis sur Codemagic (codemagic.io).
+# « android-test » : APK de test, sans signature ni compte Google. À lancer dès maintenant pour vérifier la fabrication.
+# Les workflows signés (Play Store, App Store / TestFlight) seront ajoutés une fois les comptes validés.
+workflows:
+  android-test:
+    name: Android – APK de test
+    max_build_duration: 30
+    instance_type: linux_x2
+    environment:
+      node: 22
+      java: 21
+    scripts:
+      - name: Dépendances
+        script: npm ci
+      - name: Tests du moteur de jeu
+        script: npm test
+      - name: Construction du jeu web
+        script: npm run build
+      - name: Copie dans le projet Android
+        script: npx cap sync android
+      - name: Fabrication de l'APK
+        script: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+    artifacts:
+      - android/app/build/outputs/apk/**/*.apk
