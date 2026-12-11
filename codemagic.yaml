@@ -31,7 +31,7 @@ workflows:
     max_build_duration: 60
     instance_type: mac_mini_m2
     integrations:
-      app_store_connect: codemagic   # nom de la clé API enregistrée dans Codemagic
+      app_store_connect: Codemagic   # nom de la clé API enregistrée dans Codemagic
     environment:
       node: 22
       xcode: latest
