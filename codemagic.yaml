@@ -51,8 +51,9 @@ workflows:
         script: xcode-project use-profiles
       - name: Numéro de build
         script: |
-          cd ios/App
-          agvtool new-version -all $BUILD_NUMBER
+          # Chaque build reçoit un numéro unique (exigé par Apple).
+          sed -i '' "s/CURRENT_PROJECT_VERSION = [0-9]*;/CURRENT_PROJECT_VERSION = $BUILD_NUMBER;/g" ios/App/App.xcodeproj/project.pbxproj
+          grep -m1 CURRENT_PROJECT_VERSION ios/App/App.xcodeproj/project.pbxproj
       - name: Fabrication de l'IPA
         script: |
           xcode-project build-ipa \
